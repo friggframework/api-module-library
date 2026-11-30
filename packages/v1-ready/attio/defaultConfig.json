@@ -1,5 +1,6 @@
 {
     "name": "attio",
+    "logoUrl": "https://attio.com/brand/v2/attio-logomark.svg",
     "config": {
         "oauth": true,
         "batch": {

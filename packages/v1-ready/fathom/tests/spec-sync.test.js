@@ -36,7 +36,6 @@ describe('OpenAPI spec ↔ client sync', () => {
         expect(scheme.type).toBe('apiKey');
         expect(scheme.in).toBe('header');
         expect(scheme.name).toBe('X-Api-Key');
-        // The security scheme header must be exactly what the client sends.
         expect(scheme.name).toBe(api.api_key_name);
     });
 });

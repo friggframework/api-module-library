@@ -67,8 +67,6 @@ describe(`${config.label} API Tests`, () => {
     });
 
     let createChannelResponse;
-    // skip channel creation tests to avoid private channel limitations
-    // unskip at any time to test Channel creation behavior
     describe.skip('Channel Requests', () => {
         it('Should create channel', async () => {
             api.setTeamId(teamId);
@@ -114,8 +112,6 @@ describe(`${config.label} API Tests`, () => {
         it('Should install app', async () => {
             const installationResponse = await api.installAppForUser(userId, appId);
             expect(installationResponse).toBeDefined();
-            // installation response is coming back as an empty string rather than a 201 status.
-            //expect(installationResponse.status).toBe(201);
         });
         let teamsAppInstallationId;
         it('Should list installed apps', async () => {
@@ -151,8 +147,6 @@ describe(`${config.label} API Tests`, () => {
         it('Should install app', async () => {
             const installationResponse = await api.installAppForTeam(teamId, appId);
             expect(installationResponse).toBeDefined();
-            // installation response is coming back as an empty string rather than a 201 status.
-            //expect(installationResponse.status).toBe(201);
         });
         let teamsAppInstallationId;
         it('Should list installed apps', async () => {

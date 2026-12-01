@@ -18,26 +18,9 @@ describe('Clyde Api Class Tests', async () => {
     describe('Products', async () => {
         let product_1, product_2;
         before(async () => {
-            // const body_1 = {
-            //     name: 'Test Name',
-            //     domain: 'TestDomain.com',
-            // };
-            // product_1 = await api.createProduct(body_1);
-            // product_1.should.have.property('id');
-            //
-            // const body_2 = {
-            //     name: 'Test Name2',
-            //     domain: 'TestDomain2.com',
-            // };
-            // product_2 = await api.createProduct(body_2);
-            // product_2.should.have.property('id');
         });
 
         after(async () => {
-            // let deleted_1 = await api.archiveProduct(product_1.id);
-            // let deleted_2 = await api.archiveProduct(product_2.id);
-            // deleted_1.status.should.equal(204);
-            // deleted_2.status.should.equal(204);
         });
 
         it('should list products', async () => {
@@ -58,16 +41,12 @@ describe('Clyde Api Class Tests', async () => {
         });
 
         it('should create a product', async () => {
-            //Hope the before happens
         });
 
         it('should get product by ID', async () => {
-            // let res = await api.getProductById(product_1.id);
-            // res.should.have.property('id');
         });
 
         it('should delete product', async () => {
-            // Hope the after works!
         });
     });
     describe('Orders', async () => {
@@ -107,21 +86,9 @@ describe('Clyde Api Class Tests', async () => {
                 },
             };
             order_1 = await api.createOrder(body_1);
-            // product_1.should.have.property('id');
-            //
-            // const body_2 = {
-            //     name: 'Test Name2',
-            //     domain: 'TestDomain2.com',
-            // };
-            // product_2 = await api.createProduct(body_2);
-            // product_2.should.have.property('id');
         });
 
         after(async () => {
-            // let deleted_1 = await api.archiveProduct(product_1.id);
-            // let deleted_2 = await api.archiveProduct(product_2.id);
-            // deleted_1.status.should.equal(204);
-            // deleted_2.status.should.equal(204);
         });
 
         it('should create an order', async () => {
@@ -129,7 +96,6 @@ describe('Clyde Api Class Tests', async () => {
         });
 
         it.skip('should list orders', async () => {
-            // TODO once API is ready
             let res = await api.listOrders();
             res.data.should.be.an('array');
             res.data[0].should.have.property('id');
@@ -147,7 +113,6 @@ describe('Clyde Api Class Tests', async () => {
         });
 
         it.skip('should create an order', async () => {
-            //Hope the before happens
             order_1.should.have.property('id');
             order_2.should.have.property('id');
         });
@@ -169,7 +134,6 @@ describe('Clyde Api Class Tests', async () => {
         });
 
         it('should delete product', async () => {
-            // Hope the after works!
         });
     });
 });

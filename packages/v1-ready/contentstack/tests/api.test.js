@@ -33,7 +33,6 @@ describe('Contentstack API Tests', () => {
             const oldRefreshToken = api.refresh_token;
             api.access_token = 'nope';
             const response = await api.listRoles();
-            //await api.refreshAccessToken({ refresh_token: api.refresh_token });
             expect(api.access_token).not.toBeNull();
             expect(api.access_token).not.toEqual(oldToken);
             expect(api.refresh_token).not.toBeNull();

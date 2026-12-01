@@ -19,7 +19,6 @@ const Definition: FriggModuleAuthDefinition = {
                 throw new Error('Authorization code is required');
             }
 
-            // The code must be exchanged in the region that issued it
             const region = get(params, 'region', null);
             if (region) {
                 api.setRegion(region);
@@ -164,7 +163,6 @@ const Definition: FriggModuleAuthDefinition = {
                 client_secret: process.env.CLIO_AU_CLIENT_SECRET,
             },
         },
-        // Note: Clio scopes are configured directly in the Developer Portal, not via OAuth scope.
     },
 };
 

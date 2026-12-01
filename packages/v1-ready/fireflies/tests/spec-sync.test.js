@@ -21,16 +21,13 @@ const manifest = JSON.parse(
     fs.readFileSync(path.join(__dirname, '..', 'fireflies.operations.json'), 'utf8')
 );
 
-// GraphQL ignores insignificant whitespace; compare on a normalized form so the
-// manifest is coupled to the operation/fields/variables, not to indentation.
 const normalize = (s) => String(s).replace(/\s+/g, ' ').trim();
 
-// Api.prototype members that are transport/config, not GraphQL operations.
 const NON_OPERATION_METHODS = new Set([
     'constructor',
-    'graphql', // the shared transport
-    'addAuthHeaders', // auth plumbing
-    'getAuthorizationRequirements', // static form descriptor, no network call
+    'graphql',
+    'addAuthHeaders',
+    'getAuthorizationRequirements',
 ]);
 
 // How to invoke each client method so it emits its request. Keyed by clientMethod.
@@ -104,19 +101,16 @@ describe('GraphQL manifest <-> client sync', () => {
             expect(args).toBeDefined(); // guard: a new method needs an INVOKE entry
             await api[op.clientMethod](...args);
 
-            // endpoint + transport
             expect(captured.url).toBe(manifest.endpoint);
             expect(captured.options.method).toBe(manifest.transport.method);
             expect(captured.options.headers['Content-Type']).toBe(
                 manifest.transport.contentType
             );
 
-            // auth: Authorization: Bearer <key>
             expect(captured.options.headers[manifest.auth.header]).toBe(
                 'Bearer spec_sync_key'
             );
 
-            // the actual GraphQL query matches the manifest 1:1 (normalized)
             const body = JSON.parse(captured.options.body);
             expect(normalize(body.query)).toBe(normalize(op.query));
         }

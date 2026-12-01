@@ -200,8 +200,6 @@ function parseUpdatedSince(value?: string) {
 }
 
 function findContactIndexByUUID(accountId: string, targetUUID: string): number | undefined {
-  // For UUID-based IDs, we need to search through indices to find a match
-  // This is acceptable for scale test purposes with 10k contacts
   for (let i = 0; i < CONTACT_SEED_COUNT; i++) {
     const uuid = generateDeterministicUUID(accountId, 'contact', i);
     if (uuid === targetUUID) {
@@ -274,7 +272,6 @@ export async function listActivities(state: StateAdapter, params: ListActivities
       const overlay = overlayRecord<any>(undefined, mutation);
       if (overlay && !overlay.deleted) {
         if (contactIndexFilter !== undefined) {
-          // For UUID-based filtering, compare directly
           if (overlay.record.contactId !== params.contactId) continue;
         }
         if (typeFilter && overlay.record.type !== typeFilter) continue;

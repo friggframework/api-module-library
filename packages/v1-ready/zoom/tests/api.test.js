@@ -16,7 +16,6 @@ describe(`${config.label} API tests`, () => {
         jest.clearAllMocks();
     });
 
-    // Constructor
     describe('Constructor', () => {
         it('Should initialize with expected properties', () => {
             expect(api.client_id).toBe(process.env.ZOOM_CLIENT_ID);
@@ -26,7 +25,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // User List
     describe('Get user list', () => {
         it('Should call _get with the proper URL', async () => {
             const mockResponse = getRandomId();
@@ -39,7 +37,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Meeting List by User
     describe('Get meeting list by user', () => {
         it('Should call _get with the proper URL', async () => {
             const mockResponse = getRandomId();
@@ -53,7 +50,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Meeting Details
     describe('Get meeting details', () => {
         it('Should call _get with the proper URL', async () => {
             const mockResponse = getRandomId();
@@ -67,7 +63,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Change Meeting Topic
     describe('Change meeting topic', () => {
         it('Should call _authedPatch with the proper URL and body', async () => {
             const mockResponse = getRandomId();
@@ -83,7 +78,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Create New Meeting
     describe('Create new meeting', () => {
         it('Should call _authedPost with the proper URL and body', async () => {
             const mockResponse = getRandomId();
@@ -105,7 +99,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Delete Meeting
     describe('Delete meeting', () => {
         it('Should call _authedDelete with the proper URL', async () => {
             const mockResponse = getRandomId();

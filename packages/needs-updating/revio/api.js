@@ -190,8 +190,6 @@ class Api extends Requester {
         return response;
     }
 
-    // MOVE TO SOMEWHERE ELSE
-    // TODO Also feel free to switch this away from params, although I like the reinforcement
     async getPaymentById(params) {
         const paymentId = get(params, 'id');
         const options = {

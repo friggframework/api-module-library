@@ -95,7 +95,6 @@ class Api extends OAuth2Requester {
     }
 
     async updateContact(id, body) {
-        // Using this._request instead of this._patch because Front endpoint returns 204 no content
         const url = this.baseUrl + this.URLs.contactById(id);
         const options = {
             credentials: 'include',

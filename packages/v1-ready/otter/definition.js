@@ -4,10 +4,6 @@ const { get } = require('@friggframework/core');
 const { Api } = require('./api');
 const config = require('./defaultConfig.json');
 
-// Otter issues a static API key (Bearer token, no OAuth), so there is no
-// external account id returned at auth time. We derive a stable, non-reversible
-// identifier from the raw token so the same key always maps to the same
-// entity/credential.
 const keyFingerprint = (token) =>
     crypto.createHash('sha256').update(String(token)).digest('hex');
 

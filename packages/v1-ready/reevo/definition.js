@@ -3,9 +3,6 @@ const crypto = require('crypto');
 const { Api } = require('./api');
 const config = require('./defaultConfig.json');
 
-// Reevo issues a static API key (no OAuth), so there is no external account id
-// returned at auth time. We derive a stable, non-reversible identifier from the
-// key itself so the same key always maps to the same entity/credential.
 const keyFingerprint = (apiKey) =>
     crypto.createHash('sha256').update(String(apiKey)).digest('hex');
 

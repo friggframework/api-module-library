@@ -5,7 +5,6 @@ const {
 
 class botApi {
     constructor(params) {
-        // bot expects to listen on
         this.adapter = new BotFrameworkAdapter({
             appId: params.client_id,
             appPassword: params.client_secret

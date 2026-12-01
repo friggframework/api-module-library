@@ -37,15 +37,6 @@ describe.skip('Front Entity Manager', () => {
         });
         chai.assert.hasAnyKeys(ids, ['credential', 'entity', 'type']);
 
-        // Don't need these. Entity should already be created
-        // const options = await manager.getEntityOptions();
-
-        // const entity = await manager.findOrCreateEntity({
-        //     credential_id: ids.credential_id,
-        //     [options[0].key]: options[0].options[0],
-        //     // organization_id: ""
-        // });
-
         manager = await Manager.getInstance({
             entityId: ids.entity_id,
             userId: this.userManager.getUserId(),
@@ -111,7 +102,6 @@ describe.skip('Front Entity Manager', () => {
             throw new Error('Why is this not hitting an auth error?');
         } catch (e) {
             e.message.should.equal('Api -- Error: Error Refreshing Credential');
-            // e.message.should.equal('Api -- Error: Authentication is no longer valid');
             const credential = await manager.credentialMO.get(
                 manager.entity.credential
             );

@@ -10,7 +10,7 @@ describe('Unbabel LanguageOS API Tests', () => {
     const apiParams = {
         client_id: process.env.UNBABEL_CLIENT_ID,
         username: process.env.UNBABEL_TEST_LANGUAGEOS_USERNAME,
-        password: `${process.env.UNBABEL_TEST_LANGUAGEOS_PASSWORD}#`,//hack to workaround dotenv eating the #
+        password: `${process.env.UNBABEL_TEST_LANGUAGEOS_PASSWORD}#`,
         customer_id: process.env.UNBABEL_TEST_LANGUAGEOS_CUSTOMER_ID
     };
 
@@ -45,7 +45,6 @@ describe('Unbabel LanguageOS API Tests', () => {
 
         let submissionUID;
         it('Submit a translation', async () => {
-            //jsonSubmission.source_text = JSON.stringify(jsonSubmission.source_text);
             const response = await api.submitTranslation(htmlSubmission);
             expect(response).toBeDefined();
             expect(response).toHaveProperty('translation_uid');
@@ -75,8 +74,6 @@ describe('Unbabel LanguageOS API Tests', () => {
             expect(response).toHaveProperty('translation_uid');
         });
 
-        // for now cancel will fail because the translation completes before we can cancel
-        // once we have pipeline ids for pipelines with a human step, we should be good to test
         it.skip('Cancel a translation', async () => {
             const submission = await api.submitTranslation(sampleSubmission);
             expect(submission).toBeDefined();

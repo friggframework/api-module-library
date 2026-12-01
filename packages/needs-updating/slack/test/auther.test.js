@@ -21,7 +21,6 @@ const mocks = {
         return tokenResponse
     }
 }
-//testAutherDefinition(Definition, mocks)
 
 
 describe(`${Definition.moduleName} Module Live Tests`, () => {
@@ -94,16 +93,6 @@ describe(`${Definition.moduleName} Module Live Tests`, () => {
 
     describe.skip('Test team auth', () => {
         it('processAuthorizationCallback()', async () => {
-            // const newModule = await Auther.getInstance({
-            //     userId: module.userId,
-            //     entityId: module.entity.id,
-            //     definition: Definition,
-            // });
-            // await newModule.processAuthorizationCallback();
-            // const res = await newModule.testAuth();
-            // expect(res).toBeTruthy();
-            // expect(newModule.api.graphApi.access_token).toBeTruthy();
-            // expect(newModule.api.botFrameworkApi.access_token).toBeTruthy();
         })
     })
 

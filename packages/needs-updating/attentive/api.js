@@ -14,23 +14,19 @@ class Api extends OAuth2Requester {
         this.URLs = {
             me: '/me',
 
-            // Subscriptions
             subscribeUser: '/subscriptions',
             unsubscribeUser: '/subscriptions/unsubscribe',
             userSubsciptions: (user) =>
                 `/subscriptions?phone=${user.phone}&email=${user.email}`,
 
-            // Product Catalogs
             productCatalogs: '/product-catalog/uploads',
             productCatalogById: (id) => `/product-catalog/uploads/${id}`,
 
-            // Trigger Events
             productView: '/events/ecommerce/product-view',
             addToCart: '/events/ecommerce/add-to-cart',
             purchase: '/events/ecommerce/purchase',
             customEvent: '/events/custom',
 
-            // Custom Attributes
             customAttributes: '/attributes/custom',
         };
 
@@ -86,9 +82,6 @@ class Api extends OAuth2Requester {
         const res = await this._get(options);
         return res;
     }
-
-    // Upload catalog file url
-    // async createCatalogUpload() {}
 
     async getCatalogUploads() {
         const options = {

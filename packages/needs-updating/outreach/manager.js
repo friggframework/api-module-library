@@ -90,8 +90,6 @@ class Manager extends ModuleManager {
             externalId: org_uuid,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 credential: this.credential.id,
                 user: this.userId,
@@ -157,7 +155,6 @@ class Manager extends ModuleManager {
                             );
                         }
                     } else {
-                        // Handling multiple credentials found with an error for the time being
                         debug(
                             'Multiple credentials found with the same User ID:',
                             userProfile.user_id

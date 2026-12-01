@@ -20,18 +20,12 @@ class Api extends OAuth2Requester {
         this.generateUrls();
         this.state = 'STATE';
         this.authorizationUri = encodeURI(
-            // PROD
-            // `https://app.deel.com/oauth2/authorize?response_type=code` +
-            // SANDBOX
             `https://demo.letsdeel.com/oauth2/authorize?response_type=code` +
             `&scope=${this.scope}` +
             `&client_id=${this.client_id}` +
             `&redirect_uri=${this.redirect_uri}` +
             `&state=${this.state}`
         )
-        // PROD
-        // this.tokenUri = 'https://auth.letsdeel.com/oauth2/tokens';
-        //SANDBOX
         this.tokenUri = 'https://auth-demo.letsdeel.com/oauth2/tokens';
     }
 
@@ -66,8 +60,6 @@ class Api extends OAuth2Requester {
         await this.setTokens(response);
         return response;
     }
-
-    // API METHODS
 
     async getOrganization() {
         const options = {

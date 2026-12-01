@@ -23,7 +23,6 @@ async function onHubSpotWebhookReceived({ req, res }) {
 
     const events = Array.isArray(req.body) ? req.body : [];
 
-    // Parallel: each is an independent SQS send and HubSpot batches can be large.
     const outcomes = await Promise.all(
         events.map(async (evt, i) => {
             const portalId = evt && evt.portalId;
@@ -87,7 +86,6 @@ async function onHubSpotWebhookResolve({ data }) {
  * Default no-op; consumers override via binding.handlers.HUBSPOT_WEBHOOK.
  */
 async function onHubSpotWebhook({ data }) {
-    // no-op — override via binding.handlers.HUBSPOT_WEBHOOK
 }
 
 module.exports = {

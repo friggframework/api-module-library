@@ -20,7 +20,6 @@ describe('Api.listContacts pagination', () => {
 
         expect(api._get).toHaveBeenCalledTimes(1);
         const { query } = api._get.mock.calls[0][0];
-        // HubSpot 400s on `after=null`; the first page must not send it at all.
         expect(query).not.toHaveProperty('after');
         expect(query.limit).toBe(100);
         expect(query.properties).toEqual(['email']);

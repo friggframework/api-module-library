@@ -1,7 +1,3 @@
-// Clio API Type Definitions
-
-// ==================== Base Types ====================
-
 export type ClioRegion = 'us' | 'eu' | 'ca' | 'au';
 
 export interface ClioClientCredentials {
@@ -27,8 +23,6 @@ export interface ClioTokenResponse {
     expires_in: number;
 }
 
-// ==================== Response Wrapper ====================
-
 export interface ClioResponse<T = any> {
     data: T;
     meta?: {
@@ -39,8 +33,6 @@ export interface ClioResponse<T = any> {
         records?: number;
     };
 }
-
-// ==================== User Types ====================
 
 export interface ClioUser {
     id: number;
@@ -55,8 +47,6 @@ export interface ClioUser {
     subscription_type: string;
     time_zone: string;
 }
-
-// ==================== Contact Types ====================
 
 export interface ListContactsParams {
     fields?: string;
@@ -124,8 +114,6 @@ export interface ListEmailAddressesParams {
     page_token?: string;
 }
 
-// ==================== Note Types ====================
-
 export interface ListNotesParams {
     fields?: string;
     limit?: number;
@@ -170,8 +158,6 @@ export interface UpdateNoteParams {
     date?: string;
 }
 
-// ==================== Communication Types (Call Logging) ====================
-
 export interface ListCommunicationsParams {
     fields?: string;
     limit?: number;
@@ -182,8 +168,6 @@ export interface ListCommunicationsParams {
     created_since?: string;
     updated_since?: string;
 }
-
-// ==================== Matter Types ====================
 
 export interface ListMattersParams {
     fields?: string;
@@ -288,8 +272,6 @@ export interface UpdateCommunicationParams {
     }>;
 }
 
-// ==================== Webhook Types ====================
-
 export interface ListWebhooksParams {
     fields?: string;
     limit?: number;
@@ -326,8 +308,6 @@ export interface UpdateWebhookParams {
     expires_at?: string;
     status?: 'pending' | 'enabled' | 'suspended';
 }
-
-// ==================== Custom Action Types (Click-to-Call) ====================
 
 export interface ListCustomActionsParams {
     fields?: string;

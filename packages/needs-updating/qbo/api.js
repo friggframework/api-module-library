@@ -68,13 +68,9 @@ class QuickBooksPromise {
 class Api extends OAuth2Requester {
     constructor(params) {
         params = params === undefined ? {} : params;
-        // gets the authorization URI for QBO based on the permissions we need
         const authorizationUri = oauthClient.authorizeUri({
             scope: [
                 OAuthClient.scopes.Accounting,
-                // OAuthClient.scopes.OpenId,
-                // OAuthClient.scopes.Email,
-                // OAuthClient.scopes.Payment
             ],
             state: 'authorization',
         });
@@ -131,9 +127,6 @@ class Api extends OAuth2Requester {
         await super.notify(delegateString, object);
     }
 
-    //------------------------------------------------------------------------------
-    //------------------------------------------------------------------------------
-    // Logged in
     isAuthenticated() {
         return super.isAuthenticated() && this.realmId !== null;
     }
@@ -155,7 +148,6 @@ class Api extends OAuth2Requester {
     async refreshAccessToken() {
         this.shouldBeAuthenticated();
 
-        // if(!oauthClient.isAccessTokenValid()) {
         try {
             const response = await oauthClient.refreshUsingToken(
                 this.refreshToken
@@ -166,7 +158,6 @@ class Api extends OAuth2Requester {
         }
     }
 
-    // Get Company Info from the API for the given Auth Token
     async getCompanyInfo() {
         this.shouldBeAuthenticated();
         const company = await this.qbo.getCompanyInfo(this.realmId);
@@ -193,7 +184,6 @@ class Api extends OAuth2Requester {
             return result.QueryResponse.Customer[0];
         }
 
-        // create a new customer
         const customerObject = {
             PrimaryEmailAddr: {
                 Address: email,
@@ -217,8 +207,6 @@ class Api extends OAuth2Requester {
 
         const customer = await this.getOrCreateCustomer(params);
 
-        // create the invoice
-        // TODO we need to ask them what they want us to do by default
         const invoice = await this.qbo.createInvoice({
             Line: [
                 {
@@ -230,7 +218,6 @@ class Api extends OAuth2Requester {
                             value: '1',
                         },
                     },
-                    // DueDate: moment().format("YYYY-MM-DD")
                 },
             ],
             CustomerRef: {
@@ -238,7 +225,6 @@ class Api extends OAuth2Requester {
             },
         });
 
-        // create payment against the invoice
         const payment = await this.qbo.createPayment({
             TotalAmt: amount,
             CustomerRef: {
@@ -246,7 +232,6 @@ class Api extends OAuth2Requester {
             },
         });
 
-        // mark as paid
         payment.Line = [
             {
                 Amount: amount,

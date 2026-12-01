@@ -460,7 +460,6 @@ describe('onHubSpotWebhookReceived (DB-free receiver)', () => {
 
         await onHubSpotWebhookReceived.call(integration, { req, res });
 
-        // The receiver is DB-free: it must never perform the portal lookup.
         expect(
             integration.commands.findIntegrationByEntityExternalId
         ).not.toHaveBeenCalled();

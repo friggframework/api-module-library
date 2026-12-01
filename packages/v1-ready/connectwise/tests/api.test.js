@@ -14,7 +14,6 @@ describe('Connectwise API Tests', () => {
 
     const api = new Api(apiParams);
 
-    //Disabling auth flow for speed (access tokens expire after ten years)
     describe('Test Auth', () => {
         it('Should retrieve account status', async () => {
             const results = await api.listCallbacks();

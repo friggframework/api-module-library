@@ -15,7 +15,6 @@ class Api extends ApiKeyRequester {
     constructor(params = {}) {
         super(params);
 
-        // ApiKeyRequester puts `headers[this.api_key_name] = this.api_key`
         this.api_key_name = 'X-Api-Key';
         this.api_key =
             get(params, 'api_key', null) ||
@@ -33,8 +32,6 @@ class Api extends ApiKeyRequester {
             webhooks: '/webhooks',
         };
     }
-
-    // ---- Query helpers -----------------------------------------------------
 
     /**
      * Build a query string that supports both scalar params and array params
@@ -58,8 +55,6 @@ class Api extends ApiKeyRequester {
         const qs = usp.toString();
         return qs ? `?${qs}` : '';
     }
-
-    // ---- Meetings ----------------------------------------------------------
 
     /**
      * List meetings/recordings.
@@ -102,8 +97,6 @@ class Api extends ApiKeyRequester {
         return all;
     }
 
-    // ---- Recording content -------------------------------------------------
-
     /**
      * Get a recording's transcript.
      * GET /recordings/{recording_id}/transcript
@@ -139,8 +132,6 @@ class Api extends ApiKeyRequester {
         });
     }
 
-    // ---- Team members ------------------------------------------------------
-
     /**
      * List team members.
      * GET /team_members
@@ -152,8 +143,6 @@ class Api extends ApiKeyRequester {
             url: this.baseUrl + this.URLs.teamMembers + this._buildQuery(params),
         });
     }
-
-    // ---- Webhooks ----------------------------------------------------------
 
     /**
      * Create a webhook.

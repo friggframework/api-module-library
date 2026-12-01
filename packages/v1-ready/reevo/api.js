@@ -16,8 +16,6 @@ class Api extends ApiKeyRequester {
     constructor(params) {
         super(params);
 
-        // Reevo authenticates with a static API key in the `x-api-key` header.
-        // ApiKeyRequester.addAuthHeaders() injects `headers[this.api_key_name] = this.api_key`.
         this.api_key_name = 'x-api-key';
         this.api_key = get(params, 'api_key', null);
 
@@ -70,8 +68,6 @@ class Api extends ApiKeyRequester {
         };
     }
 
-    // ---- Accounts & Contacts (combined upsert) ------------------------------
-
     /**
      * Upsert an account and contact together in one call. Requires `email`.
      * Reevo expects the `payload_type=json` query parameter for JSON bodies.
@@ -85,8 +81,6 @@ class Api extends ApiKeyRequester {
         };
         return this._post(options);
     }
-
-    // ---- Accounts -----------------------------------------------------------
 
     async createAccount(body) {
         const options = {
@@ -123,8 +117,6 @@ class Api extends ApiKeyRequester {
         return this._post(options);
     }
 
-    // ---- Contacts -----------------------------------------------------------
-
     async getContact(contactId) {
         const options = {
             url: this.baseUrl + this.URLs.contactById(contactId),
@@ -141,8 +133,6 @@ class Api extends ApiKeyRequester {
         };
         return this._post(options);
     }
-
-    // ---- Opportunities ------------------------------------------------------
 
     /** Create an opportunity. Requires `display_name` and `account_id`. */
     async createOpportunity(body) {
@@ -192,8 +182,6 @@ class Api extends ApiKeyRequester {
         return this._post(options);
     }
 
-    // ---- Tasks & Activities -------------------------------------------------
-
     /** Create a task. Requires `title` and `owner_email`. */
     async createTask(body) {
         const options = {
@@ -217,8 +205,6 @@ class Api extends ApiKeyRequester {
         };
         return this._post(options);
     }
-
-    // ---- Users, Mailboxes & Sequences --------------------------------------
 
     /** Look up a Reevo user. Requires `email`. */
     async searchUsers(body) {
@@ -250,8 +236,6 @@ class Api extends ApiKeyRequester {
         return this._post(options);
     }
 
-    // ---- Combined retrieval -------------------------------------------------
-
     /**
      * Retrieve an account and its contact by exactly one identifier.
      * Provide one (and only one) of: `contact_email`, `account_domain`,
@@ -273,8 +257,6 @@ class Api extends ApiKeyRequester {
         };
         return this._get(options);
     }
-
-    // ---- Auth check ---------------------------------------------------------
 
     /**
      * Lightweight authenticated request used to validate the API key.

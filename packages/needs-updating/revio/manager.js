@@ -47,15 +47,13 @@ class Manager extends ModuleManager {
     }
 
     async processAuthorizationCallback(params) {
-        // verify credentials
         const username = get(params.data, 'username');
         const password = get(params.data, 'password');
         const client_code = get(params.data, 'client_code');
 
         this.api = new Api({username, password, client_code});
-        const billProfile = await this.api.getBillProfile(); // May have a 401 error we'll need to catch in the route for bad credentials
+        const billProfile = await this.api.getBillProfile();
 
-        // add credentials to db
         let entity = await this.entityMO.getByUserId(this.userId);
         if (!entity) {
             entity = await this.entityMO.create({user: this.userId});
@@ -88,7 +86,6 @@ class Manager extends ModuleManager {
             url: null,
             type: ModuleConstants.authType.basic,
             data: {
-                // fields: AuthFields.revioAuthorizationFields,
                 jsonSchema: AuthFields.jsonSchema,
                 uiSchema: AuthFields.uiSchema,
             },
@@ -132,7 +129,6 @@ class Manager extends ModuleManager {
             page,
             updated_date_start: date,
         });
-        // let req = await this.api.getCustomers({page_size: limit, page: page, created_date_start: date});
         let customers = req.records;
         if (req.has_more) {
             const nextPages = await this.listFilteredCustomers(

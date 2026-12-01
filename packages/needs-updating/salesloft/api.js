@@ -15,11 +15,9 @@ class Api extends OAuth2Requester {
             authorization: 'https://accounts.salesloft.com/oauth/authorize',
             access_token: 'https://accounts.salesloft.com/oauth/token',
             people: '/v2/people.json',
-            // listPeople: "v2/people.json",
             personById: (personId) => `/v2/people/${personId}.json`,
             accounts: '/v2/accounts.json',
             accountsById: (accountId) => `/v2/accounts/${accountId}.json`,
-            // createPerson: 'v2/people.json'
             getTeam: '/v2/team.json',
             users: '/v2/users.json',
             tasks: '/v2/tasks.json',

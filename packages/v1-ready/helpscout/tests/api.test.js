@@ -1,6 +1,5 @@
 require('dotenv').config();
 const {Api} = require('../api');
-// const { Authenticator } = require('@friggframework/devtools');
 
 describe('HelpScout API Tests', () => {
     /* eslint-disable camelcase */
@@ -15,10 +14,6 @@ describe('HelpScout API Tests', () => {
     const api = new Api(apiParams);
 
     beforeAll(async () => {
-        // Note: Bring back the authorization_code flow to test refreshing a token
-        // const url = api.getAuthorizationUri();
-        // const response = await Authenticator.oauth2(url);
-        // await api.getTokenFromCode(response.data.code);
 
         await api.getTokenFromClientCredentials();
     });

@@ -26,29 +26,23 @@ class Api extends ApiKeyRequester {
             attendanceById: (id) => `/v1/company/attendances/${id}`,
             absences: '/v1/company/time-offs',
             absenceById: (id) => `/v1/company/time-offs/${id}`,
-            // Supporting calls
             employeeCustomAttributes: '/v1/company/employees/custom-attributes',
             absenceRequestTypes: '/v1/company/time-off-types',
             candidate: '/recruiting/applicant',
         };
     }
 
-    // Overwrite parent's `this._request` method
     async _request(URL, options, i = 0) {
         if (!this.API_KEY_VALUE) await this.getToken();
         const res = await super._request(URL, options, i);
-        // Set the access_token to be whatever is in the 'authorization' array in headers
         if (res.headers.raw().authorization) {
-            // There is a value in the header
             const newAuthHeader = res.headers.get('authorization');
 
-            this.API_KEY_VALUE = newAuthHeader.split(' ')[1]; // Trim Bearer to capture new token
+            this.API_KEY_VALUE = newAuthHeader.split(' ')[1];
         }
         return res;
     }
 
-    // Makes a POST request to the auth url to get a token in JSON response
-    // The token should be changed before each new request
     async getToken() {
         const options = {
             url: this.authorizationUri,
@@ -61,11 +55,9 @@ class Api extends ApiKeyRequester {
         const {token} = resJson.data;
         this.API_KEY_VALUE = token;
 
-        // After each request, set the API_KEY_VALUE
         return this.API_KEY_VALUE;
     }
 
-    // Overrides `addAuthHeaders` in ApiKeyBase
     async addAuthHeaders(headers) {
         headers.Authorization = `Bearer ${this.API_KEY_VALUE}`;
         return headers;
@@ -94,7 +86,6 @@ class Api extends ApiKeyRequester {
             start_date: '2010-01-01',
             end_date: formattedDate,
         };
-        // First list all attendances, then find by ID
         const allAttendances = await this.listAttendances(query);
         const res = allAttendances.data;
         const findAttendance = res.filter((attendance) => attendance.id === id);
@@ -270,7 +261,6 @@ class Api extends ApiKeyRequester {
         return await this._get(options);
     }
 
-    // Arranges the returned objects in a key:value format
     assignAttributes(result) {
         const entity = {};
         for (const [key, value] of Object.entries(result)) {

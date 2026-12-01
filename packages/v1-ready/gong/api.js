@@ -33,7 +33,6 @@ class Api extends BasicAuthRequester {
         if (this.access_key) this.username = this.access_key;
         if (this.access_key_secret) this.password = this.access_key_secret;
 
-        // Company-specific base URL is supported; default to the documented host.
         this.baseUrl = get(params, 'base_url', null) || 'https://api.gong.io/v2';
 
         this.URLs = {
@@ -81,8 +80,6 @@ class Api extends BasicAuthRequester {
             },
         };
     }
-
-    // ---- Calls --------------------------------------------------------------
 
     /**
      * List calls that took place in a date range.
@@ -149,8 +146,6 @@ class Api extends BasicAuthRequester {
         return this._post(options);
     }
 
-    // ---- Users --------------------------------------------------------------
-
     /** List all users. Query params: cursor, includeAvatars. */
     async listUsers(params = {}) {
         const query = {};
@@ -172,8 +167,6 @@ class Api extends BasicAuthRequester {
         };
         return this._get(options);
     }
-
-    // ---- Auth check ---------------------------------------------------------
 
     /**
      * Lightweight authenticated request used to validate credentials. Listing a

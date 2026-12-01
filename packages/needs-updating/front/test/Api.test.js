@@ -62,7 +62,6 @@ describe('Front API', () => {
         });
 
         it('should create a contact', async () => {
-            //Hope the before happens
         });
 
         it('should get contact by ID', async () => {
@@ -98,7 +97,6 @@ describe('Front API', () => {
         });
 
         it('should delete contact', async () => {
-            // Hope the after works!
         });
     });
 });

@@ -2059,7 +2059,6 @@ describe(`${Config.label} API Tests`, () => {
 
                     await api.uploadFile(input.stream, input.urls);
                     expect(scopeOne.isDone()).toBe(true);
-                    // expect(scopeTwo.isDone()).toBe(true);
                 });
             });
         });
@@ -2373,7 +2372,6 @@ describe(`${Config.label} API Tests`, () => {
                 client_id: 'test_client',
             });
 
-            // First call returns auth error
             const authErrorScope = nock(baseUrl)
                 .post('')
                 .reply(200, {
@@ -2381,7 +2379,6 @@ describe(`${Config.label} API Tests`, () => {
                     data: null,
                 });
 
-            // Refresh returns new token
             const refreshScope = nock('https://domain-mine')
                 .post('/api/oauth/refresh')
                 .reply(200, {
@@ -2390,7 +2387,6 @@ describe(`${Config.label} API Tests`, () => {
                     expires_in: 3600,
                 });
 
-            // Retry succeeds
             const retryScope = nock(baseUrl)
                 .post('')
                 .reply(200, {
@@ -2438,7 +2434,6 @@ describe(`${Config.label} API Tests`, () => {
                     data: null,
                 });
 
-            // Refresh fails
             const refreshScope = nock('https://domain-mine')
                 .post('/api/oauth/refresh')
                 .reply(401, { error: 'invalid_grant' });

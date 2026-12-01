@@ -18,8 +18,6 @@ describe(`${config.label} API tests`, () => {
 			jest.clearAllMocks();
 		});
 
-		// **************************   Constructor  **********************************
-
 		describe('Constructor', () => {
 			it('Should initialize with a proper authorizationUri', () => {
 				const authUri = new URL(api.getAuthUri());
@@ -32,8 +30,6 @@ describe(`${config.label} API tests`, () => {
 			});
 		});
 
-		// **************************   User details  **********************************
-
 		describe('Get user details', () => {
 			it('Should call _get with the proper URL', async () => {
 				const mockResponse = getRandomId();
@@ -45,8 +41,6 @@ describe(`${config.label} API tests`, () => {
 				expect(response).toEqual(mockResponse);
 			});
 		});
-
-		// **************************   Projects  **********************************
 
 		describe('List projects', () => {
 			it('Should call _get with the proper URL', async () => {
@@ -115,8 +109,6 @@ describe(`${config.label} API tests`, () => {
 			});
 		});
 
-		// **************************   Tags  **********************************
-
 		describe('List tags', () => {
 			it('Should call _get with the proper URL', async () => {
 				const mockResponse = getRandomId();
@@ -184,8 +176,6 @@ describe(`${config.label} API tests`, () => {
 			});
 		});
 
-		// **************************   Tasks  **********************************
-
     describe('List tasks', () => {
         it('Should throw if invalid params are provided', async () => {
             api._get = jest.fn().mockResolvedValue(getRandomId());
@@ -249,8 +239,6 @@ describe(`${config.label} API tests`, () => {
 				expect(response).toEqual(mockResponse);
 			});
 		});
-
-		// **************************   Users  **********************************
 
 		describe('Create user', () => {
 			it('Should call _post with the proper URL', async () => {
@@ -318,8 +306,6 @@ describe(`${config.label} API tests`, () => {
 				expect(response).toEqual(mockResponse);
 			});
 		});
-
-		// **************************   Workspaces  **********************************
 
 		describe('List workspaces', () => {
 			it('Should call _get with the proper URL', async () => {

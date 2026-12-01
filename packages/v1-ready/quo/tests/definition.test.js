@@ -71,11 +71,9 @@ describe('Quo Definition (offline)', () => {
             const first = await entityIdFor('op_key_alpha');
             const second = await entityIdFor('op_key_alpha');
             expect(first).toMatch(/^[a-f0-9]{64}$/);
-            // Stable: same key → same id, regardless of phone-number churn.
             expect(first).toBe(second);
             // Never the removed shared constant.
             expect(first).not.toBe('quo-workspace');
-            // Never the raw key.
             expect(first).not.toBe('op_key_alpha');
         });
 

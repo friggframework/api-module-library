@@ -16,8 +16,6 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return Config.name;
     }
@@ -29,7 +27,6 @@ class Manager extends ModuleManager {
     static async getInstance(params) {
         let instance = new this(params);
 
-        // initializes the Api
         const frontParams = {delegate: instance};
         if (params.entityId) {
             instance.entity = await instance.entityMO.get(params.entityId);
@@ -80,7 +77,6 @@ class Manager extends ModuleManager {
     }
 
     async getEntityOptions() {
-        // No entity options to get. Probably won't even hit this
         return [];
     }
 
@@ -89,13 +85,9 @@ class Manager extends ModuleManager {
         return this.entityMO.getByUserId(data.userId);
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);
@@ -107,7 +99,6 @@ class Manager extends ModuleManager {
     async receiveNotification(notifier, delegateString, object = null) {
         if (notifier instanceof Api) {
             if (delegateString === this.api.DLGT_TOKEN_UPDATE) {
-                // todo update the database
                 const userDetails = await this.api.getTokenIdentity();
                 const updatedToken = {
                     user: this.userId.toString(),

@@ -51,7 +51,6 @@ class Api extends OAuth2Requester {
 
         console.log('refreshAccessToken', refreshToken, retries);
 
-        //check if refreshToken is not a String, wierd value has been bubbled up from inheritence of { refresh_token: null }
         if (typeof refreshToken !== 'string')
             throw new Error(
                 `refreshAccessToken: refreshToken must be a string. has passed in ${refreshToken} (${typeof refreshToken})`,

@@ -25,8 +25,6 @@ const Definition = {
             try {
                 tokenResponse = await api.getAccessToken(code);
             } catch (e) {
-                // If that fails, re-set API class as sandbox
-                // Then try again
                 console.log(e);
                 api.resetToSandbox();
                 if (state) api.restoreVerifierFromState(state);

@@ -40,12 +40,10 @@ describe.skip('RollWorks Manager', () => {
             data: response.data,
         });
 
-        // TODO Should not be empty (any key)
         chai.assert.hasAllKeys(ids, ['credential_id', 'entity_id', 'type']);
     });
 
     it('Should get Auth Requirements and go through OAuth Flow and processAuthorizationCallback', async () => {
-        // Hope the before works!
     });
 
     it('Should retreive the right entity if exists', async () => {
@@ -89,8 +87,6 @@ describe.skip('RollWorks Manager', () => {
         newManager.api.access_token.should.equal(
             rollworksManager.api.access_token
         );
-        // newManager.api.refresh_token.should.equal(rollworksManager.api.refresh_token);
-        // newManager.api.organization_id.should.equal(rollworksManager.api.organization_id);
         newManager.entity._id
             .toString()
             .should.equal(rollworksManager.entity._id.toString());
@@ -107,7 +103,6 @@ describe.skip('RollWorks Manager', () => {
         newManager.api.access_token.should.equal(
             rollworksManager.api.access_token
         );
-        // newManager.api.refresh_token.should.equal(rollworksManager.api.refresh_token);
         newManager.credential._id
             .toString()
             .should.equal(rollworksManager.credential._id.toString());

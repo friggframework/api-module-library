@@ -20,7 +20,6 @@ describe.skip('Monday Manager', () => {
     let authorizeUrl;
     beforeAll(async () => {
         this.userManager = await TestUtils.getLoggedInTestUserManagerInstance();
-        // TODO verify instance with API class associated
         mondayManager = await MondayManager.getInstance({
             userId: this.userManager.getUserId(),
         });
@@ -40,12 +39,10 @@ describe.skip('Monday Manager', () => {
             data: response.data,
         });
 
-        // TODO Should not be empty (any key)
         chai.assert.hasAllKeys(ids, ['credential_id', 'entity_id', 'type']);
     });
 
     it('Should get Auth Requirements, go through OAuth Flow, and processAuthorizationCallback', async () => {
-        // Hope the before works!
     });
 
     it('should reinstantiate with an entity ID', async () => {
@@ -56,8 +53,6 @@ describe.skip('Monday Manager', () => {
         newManager.api.access_token.should.equal(
             mondayManager.api.access_token
         );
-        // newManager.api.refresh_token.should.equal(mondayManager.api.refresh_token);
-        // newManager.api.organization_id.should.equal(mondayManager.api.organization_id);
         newManager.entity._id
             .toString()
             .should.equal(mondayManager.entity._id.toString());
@@ -74,7 +69,6 @@ describe.skip('Monday Manager', () => {
         newManager.api.access_token.should.equal(
             mondayManager.api.access_token
         );
-        // newManager.api.refresh_token.should.equal(mondayManager.api.refresh_token);
         newManager.credential._id
             .toString()
             .should.equal(mondayManager.credential._id.toString());

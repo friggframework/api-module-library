@@ -105,7 +105,6 @@ class Api extends OAuth2Requester {
         return this._post(options);
     }
     async cancelProject(projectId) {
-        // only works on pre-submitted projects
         const options = {
             url: this.URLs.projectById(projectId),
         }

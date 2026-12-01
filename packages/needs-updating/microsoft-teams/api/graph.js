@@ -14,7 +14,7 @@ class graphApi extends OAuth2Requester {
         this.generateUrls = () => {
             this.baseUrl = 'https://graph.microsoft.com/v1.0';
             this.URLs = {
-                userDetails: '/me', //https://graph.microsoft.com/v1.0/me
+                userDetails: '/me',
                 orgDetails: '/organization',
                 groups: '/groups',
                 user: (userId) => `/users/${userId}`,
@@ -112,7 +112,6 @@ class graphApi extends OAuth2Requester {
     }
 
     async getTeams() {
-        // not using the getGroups query passing because the single qoutes need to be encoded
         const query = "?$filter=resourceProvisioningOptions/any(c:c+eq+'Team')"
         const options = {
             url: `${this.baseUrl}${this.URLs.groups}${query}`
@@ -122,7 +121,6 @@ class graphApi extends OAuth2Requester {
     }
 
     async getJoinedTeams(userId) {
-        // no userId is only valid for delgated authentication
         const userPart = userId ? this.URLs.user(userId) : this.URLs.userDetails;
         const options = {
             url: `${this.baseUrl}${userPart}/joinedTeams`
@@ -141,7 +139,6 @@ class graphApi extends OAuth2Requester {
     }
 
     async getInstalledAppsForUser(userId, query) {
-        //this is also valid for /me but not implementing yet
         const options = {
             url: `${this.baseUrl}${this.URLs.installedAppsForUser(userId)}`,
             query
@@ -173,7 +170,6 @@ class graphApi extends OAuth2Requester {
     }
 
     async getInstalledAppsForTeam(teamId, query) {
-        //this is also valid for /me but not implementing yet
         const options = {
             url: `${this.baseUrl}${this.URLs.installedAppsForTeam(teamId)}`,
             query
@@ -223,7 +219,6 @@ class graphApi extends OAuth2Requester {
     }
 
     async createChannel(body) {
-        // creating a private channel as an application requires a member owner to be added at creation
         const options = {
             url: `${this.baseUrl}${this.URLs.createChannel}`,
             body: body,
@@ -245,7 +240,6 @@ class graphApi extends OAuth2Requester {
     }
 
     async listChannelMembers(channelId) {
-        //TODO: add search odata options
         const options = {
             url: `${this.baseUrl}${this.URLs.channelMembers(channelId)}`
         };

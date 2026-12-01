@@ -151,8 +151,6 @@ class Api extends OAuth2Requester {
         return super._put(options, stringify);
     }
 
-    // **************************   Companies   **********************************
-
     async createCompany(body) {
         const options = {
             url: this.baseUrl + this.URLs.companies,
@@ -188,7 +186,6 @@ class Api extends OAuth2Requester {
         return this._post(options);
     }
 
-    // Docs described endpoint as archive company instead of delete. Will have to make due.
     async archiveCompany(compId) {
         const options = {
             url: this.baseUrl + this.URLs.companyById(compId),
@@ -230,8 +227,6 @@ class Api extends OAuth2Requester {
         return this._post(options);
     }
 
-    // **************************   Contacts   **********************************
-
     async createContact(body) {
         const options = {
             url: this.baseUrl + this.URLs.contacts,
@@ -253,11 +248,6 @@ class Api extends OAuth2Requester {
         }
 
         const query = { limit, properties };
-        // HubSpot rejects `after=null`/`after=` with a 400, so only send the
-        // paging cursor once we actually have one (i.e. from the second page
-        // onward). Without this guard, paging past the first page is impossible
-        // and callers are forced onto the search endpoint, which is hard-capped
-        // at 10,000 results.
         if (after !== null && after !== undefined && after !== '') {
             query.after = after;
         }
@@ -302,8 +292,6 @@ class Api extends OAuth2Requester {
     }
 
     async batchGetContactsById(body) {
-        // const props = await this.listProperties('contact');
-        // const properties = props.results.map((prop) => prop.name);
         /* Example Contacts:
         [{id: 1}] */
         /* Example properties:
@@ -318,8 +306,6 @@ class Api extends OAuth2Requester {
         };
         return this._post(options);
     }
-
-    // **************************   Deals   **********************************
 
     async createDeal(body) {
         const options = {
@@ -421,8 +407,6 @@ class Api extends OAuth2Requester {
         return this._patch(options);
     }
 
-    // **************************   Contact Lists *****************************
-
     async createContactList(body) {
         const options = {
             url: this.baseUrl + this.URLs.contactList,
@@ -463,8 +447,6 @@ class Api extends OAuth2Requester {
         };
         return this._post(options);
     }
-
-    //* **************************   Custom Object Schemas   ******************* */
 
     async createCustomObjectSchema(body) {
         const options = {
@@ -522,8 +504,6 @@ class Api extends OAuth2Requester {
         return this._patch(options);
     }
 
-    //* **************************   Custom Object   *************************** */
-
     async createCustomObject(objectType, body) {
         const options = {
             url: this.baseUrl + this.URLs.customObjects(objectType),
@@ -561,7 +541,6 @@ class Api extends OAuth2Requester {
             options.query.hapikey = this.api_key;
         }
 
-        // Using _request because it's a post request that returns an empty body
         return this._request(url, options);
     }
 
@@ -612,8 +591,6 @@ class Api extends OAuth2Requester {
         return this._post(options);
     }
 
-    // **************************   Properties / Custom Fields   **********************************
-
     // Same as below, but kept for legacy purposes. IE, don't break anything if we update module in projects
     async getProperties(objType) {
         return this.listProperties(objType);
@@ -659,16 +636,12 @@ class Api extends OAuth2Requester {
         return this._patch(options);
     }
 
-    // **************************   Owners   **********************************
-
     async getOwnerById(ownerId) {
         const options = {
             url: this.baseUrl + this.URLs.getOwnerById(ownerId),
         };
         return this._get(options);
     }
-
-    // **************************   Timeline Events   **********************************
 
     async createTimelineEvent(
         objId,
@@ -689,8 +662,6 @@ class Api extends OAuth2Requester {
         };
         return this._post(this.URLs.createTimelineEvent, body);
     }
-
-    // **************************   Pages   *****************************
 
     async getLandingPages(query = '') {
         const options = {
@@ -781,8 +752,6 @@ class Api extends OAuth2Requester {
         return this._post(options);
     }
 
-    // **************************   Blogs   *****************************
-
     async getBlogPosts(query = '') {
         const options = {
             url: `${this.baseUrl}${this.URLs.blogPosts}`,
@@ -827,8 +796,6 @@ class Api extends OAuth2Requester {
         return this._post(options);
     }
 
-    // ***********************   Email Templates   **************************
-
     async getEmailTemplates(query = '') {
         const options = {
             url: `${this.baseUrl}${this.URLs.emailTemplates}`,
@@ -868,8 +835,6 @@ class Api extends OAuth2Requester {
         };
         return this._delete(options);
     }
-
-    // **************************   Other/All   **********************************
 
     async getUserDetails() {
         const res1 = await this._get({

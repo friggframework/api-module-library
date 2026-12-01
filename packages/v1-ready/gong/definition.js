@@ -4,10 +4,6 @@ const { Api } = require('./api');
 const { get } = require('@friggframework/core');
 const config = require('./defaultConfig.json');
 
-// Gong issues a static Access Key + Secret (Basic auth, no OAuth), so there is
-// no external account id returned at auth time. We derive a stable,
-// non-reversible identifier from the access key so the same credentials always
-// map to the same entity/credential.
 const keyFingerprint = (accessKey) =>
     crypto.createHash('sha256').update(String(accessKey)).digest('hex');
 
@@ -19,16 +15,9 @@ const Definition = {
     moduleName: config.name,
     modelName: 'Gong',
     requiredAuthMethods: {
-        // Renders the interactive CLI / hosted auth form for this Basic-auth
-        // (API-key style) module. Delegates to the Api class definition.
         getAuthorizationRequirements: async (api) =>
             api.getAuthorizationRequirements(),
 
-        // On the auth callback the user-entered Access Key + Secret arrive in
-        // `params` (flat or nested under `params.data`). Wire them onto the
-        // BasicAuthRequester so the Base64(accessKey:accessKeySecret) header is
-        // built for testAuthRequest and every subsequent call. Without this the
-        // form credentials are silently dropped and requests run unauthenticated.
         setAuthParams: async function (api, params) {
             const data = (params && params.data) || {};
             const accessKey =

@@ -6,7 +6,7 @@ const {Definition} = require('../definition');
 const testAuthData = {
     client_id: process.env.UNBABEL_CLIENT_ID,
     username: process.env.UNBABEL_TEST_USERNAME,
-    password: `${process.env.UNBABEL_TEST_PASSWORD}#`,//hack to workaround dotenv eating the #
+    password: `${process.env.UNBABEL_TEST_PASSWORD}#`,
     customer_id: process.env.UNBABEL_TEST_CUSTOMER_ID
 };
 

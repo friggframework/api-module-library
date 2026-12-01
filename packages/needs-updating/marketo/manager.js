@@ -17,10 +17,6 @@ class Manager extends ModuleManager {
     }
 
     static async getInstance(params = {}) {
-        // if there's an entityId, retrieving the entity and retrieving the credential connected to the entity, then passing whatever is needed into the args for the API
-        // if there's a credentialId, retrieving the credential and passing those as args for the API constructor (default to entity... so an else if here)
-        // Instantiating the API class with the args passed in, appending it to the instance of the manager (instance.api), and returning the instance.
-        // (Noting for posterity... this is definitely based on a different module that uses a tangled concept... should be cleaner and hence the refactor you'll see in the crossbeam API module. Also may benefit from just removing altogether from the Manager class and making it part of the ModuleManager base class)
 
         const instance = new Manager(params);
 
@@ -110,7 +106,6 @@ class Manager extends ModuleManager {
     }
 
     async processAuthorizationCallback(params) {
-        // Update the API class (as needed) with params.data to do whatever is needed to get an authenticated request to the API. For OAuth this means generateTokenFromCode, for your client_credentials grant it means a slide modification.
 
         const {munchkin_id, services} = params.data;
         const created = [];
@@ -143,19 +138,14 @@ class Manager extends ModuleManager {
             created.push({entity, credential});
         }
 
-        // TODO how to pick one?
         const {entity, credential} = created[0];
 
         this.api.munchkin_id = entity.munchkin_id;
         this.api.client_id = credential.client_id;
         this.api.client_secret = credential.client_secret;
 
-        // testAuth to confirm valid credentials
         await this.testAuth();
 
-        // If the Entity : Credential relationship is 1:1, then searchOrCreateEntity. In some cases, this means using an API request to look up the externalId and name for the Entity (typically an "Account ID" and "Account Name"), in other cases you'll have this info as part of the params.data object.
-
-        // Return the credential_id, entity_id (null if not available yet), and type (just the Manager Name) as an object.
         return {
             type: Manager.getName(),
             entity_id: entity._id,
@@ -173,13 +163,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // Wipe API connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
 
         if (entity.credential) {

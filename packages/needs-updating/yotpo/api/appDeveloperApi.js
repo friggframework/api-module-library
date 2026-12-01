@@ -3,7 +3,7 @@ const {get, OAuth2Requester} = require('@friggframework/core');
 class appDeveloperApi extends OAuth2Requester {
     constructor(params) {
         super(params);
-        this.isRefreshable = false; // No refresh token
+        this.isRefreshable = false;
         this.redirectUri = get(params, 'redirectUri', null);
         this.scope = get(params, 'scope', null);
         this.appKey = get(params, 'appKey', null);
@@ -18,7 +18,6 @@ class appDeveloperApi extends OAuth2Requester {
         };
     }
 
-    // Making sure we append the access_token to the query since that;s the only way it works
     async _request(url, options, i = 0) {
         if (this.access_token) options.query.access_token = this.access_token;
         return super._request(url, options, i);

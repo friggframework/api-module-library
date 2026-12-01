@@ -55,10 +55,8 @@ describe(`Should fully test the ${config.label} Manager`, () => {
         });
 
         describe('findOrCreateEntity() tests', () => {
-            // TODO maybe... retrieve Entity from DB to confirm it's the returned value?
         });
         describe('findOrCreateCredential() tests', () => {
-            // TODO maybe... retrieve Credential from DB to confirm it's the returned value?
         });
     });
     describe('getInstance() tests', () => {

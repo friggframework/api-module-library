@@ -64,7 +64,6 @@ class Manager extends ModuleManager {
     async processAuthorizationCallback(params) {
         const code = get(params.data, 'code', null);
 
-        // For OAuth2, generate the token and store in this.credential and the DB
         let authInfo;
         try {
             authInfo = await this.api.getTokenFromCode(code);
@@ -122,7 +121,6 @@ class Manager extends ModuleManager {
                 auth_is_valid: true,
             });
 
-            // create team entity
             const createObj = {
                 credential: credential.id,
                 user: null,
@@ -135,7 +133,6 @@ class Manager extends ModuleManager {
     }
 
     async getEntityOptions() {
-        // No entity options to get. Probably won't even hit this
         return [];
     }
 
@@ -147,8 +144,6 @@ class Manager extends ModuleManager {
             externalId,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 credential: this.credential.id,
                 user: this?.userId,
@@ -172,7 +167,6 @@ class Manager extends ModuleManager {
     async deauthorize() {
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await Entity.find({user: this.userId});
         if (entity.credential) {
             await Credential.deleteOne({_id: entity.credential});
@@ -204,8 +198,6 @@ class Manager extends ModuleManager {
             auth_is_valid: true,
         };
 
-        // search for a credential for this externalId
-        // skip if we already have a credential
         if (!this.credential) {
             const credentialSearch = await Credential.find({externalId});
             if (credentialSearch.length > 1) {
@@ -213,14 +205,12 @@ class Manager extends ModuleManager {
                     `Multiple credentials found with same externalId: ${externalId}`
                 );
             } else if (credentialSearch.length === 1) {
-                // found exactly one credential with this externalId
                 this.credential = credentialSearch[0];
             } else {
                 // found no credential with this externalId (match none for insert)
                 this.credential = {$exists: false};
             }
         }
-        // update credential or create if none was found
         // NOTE: upsert skips validation
         this.credential = await Credential.findOneAndUpdate(
             {_id: this.credential},

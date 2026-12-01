@@ -57,8 +57,6 @@ class Api extends OAuth2Requester {
         return res.data.create_column;
     }
 
-    // TODO this is too specific to the Crossbeam integration. Need to make it a bit more generic,
-    //  or describe how it's intended to be helpful
     async createItem(params) {
         const boardId = get(params, 'boardId');
         const itemName = get(params, 'itemName');

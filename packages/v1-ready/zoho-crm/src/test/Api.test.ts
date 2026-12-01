@@ -163,27 +163,21 @@ describe(`${config.label} API tests`, () => {
         });
 
         it.skip('should create a new Profile', async () => {
-            // TODO
         });
 
         it.skip('should get the newly created Profile by ID', async () => {
-            // TODO
         });
 
         it.skip('should update the newly created Profile by ID', async () => {
-            // TODO
         });
 
         it.skip('should receive the updated values when getting the newly created Profile by ID', async () => {
-            // TODO
         });
 
         it.skip('should delete the newly created Profile by ID', async () => {
-            // TODO
         });
 
         it.skip('should throw error when trying to create with empty params', () => {
-            // TODO
         });
     });
 

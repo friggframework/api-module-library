@@ -14,7 +14,6 @@ describe('Contentful API Tests', () => {
     /* eslint-enable camelcase */
 
     const api = new Api(apiParams);
-    //api.access_token = process.env.ACCESS_TOKEN;
     let spaceId, envId;
 
     beforeAll(async () => {

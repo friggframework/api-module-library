@@ -30,10 +30,6 @@ class MockApi {
         return require('./Reports/getReportData');
     }
 
-    // async search() {
-    //     return require('');
-    // }
-
     async getThreads() {
         return require('./Threads/getThreads');
     }

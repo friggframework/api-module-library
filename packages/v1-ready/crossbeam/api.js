@@ -13,7 +13,6 @@ class Api extends OAuth2Requester {
         this.scopes = process.env.CROSSBEAM_SCOPES;
 
         this.URLs = {
-            // authorization: (audience) => `/authorize?audience=${audience}`,
             access_token: '/oauth/token',
             partner_populations: '/v0.1/partner-populations',
             partners: '/v0.1/partners',
@@ -31,7 +30,6 @@ class Api extends OAuth2Requester {
         this.authorizationUri = encodeURI(
             `https://auth.crossbeam.com/authorize?state=app:CROSSBEAM&client_id=${this.client_id}&protocol=oauth2&audience=${this.audience}&response_type=code&scope=${this.scopes}&redirect_uri=${this.redirect_uri}`
         );
-        // this.authorizationUri = `https://auth.crossbeam.com/login?state=app:CROSSBEAM&client=${this.client_id}&protocol=oauth2&audience=${this.audience}&response_type=code&scope=${this.scopes}&redirect_uri=${this.redirect_uri}`;
         this.tokenUri = 'https://auth.crossbeam.com/oauth/token';
 
         this.access_token = get(params, 'access_token', null);
@@ -48,7 +46,6 @@ class Api extends OAuth2Requester {
     }
 
     async addAuthHeaders(headers) {
-        // Overrides parent
         const newHeaders = headers;
         if (this.access_token) {
             newHeaders.Authorization = `Bearer ${this.access_token}`;

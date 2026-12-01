@@ -81,17 +81,12 @@ class Api extends OAuth2Requester {
         return authHeaders;
     }
 
-    // FreshBooks refresh tokens and codes are single-use: a retry after a
-    // lost 2xx re-sends a grant FreshBooks already consumed. Starting past
-    // the last backoff slot sends the token request once.
     async _rawRequest(url, options, attempt = 0) {
         const tokenRequestAttempt =
             url === this.tokenUri ? this.backOff.length : attempt;
         return super._rawRequest(url, options, tokenRequestAttempt);
     }
 
-    // A 401 on the token request itself must not start a refresh: that
-    // would post a second single-use grant.
     _refreshAuthOnce() {
         if (tokenRequestContext.getStore() === this) {
             return Promise.resolve(false);

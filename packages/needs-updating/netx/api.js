@@ -54,7 +54,6 @@ class Api extends OAuth2Requester {
 
         const responseBody = await this.parsedBody(response);
 
-        // If the status is retriable and there are back off requests left, retry the request
         if ((status === 429 || status >= 500) && i < this.backOff.length) {
             const delay = this.backOff[i] * 1000;
             await new Promise((resolve) => setTimeout(resolve, delay));
@@ -66,13 +65,11 @@ class Api extends OAuth2Requester {
                 this.refreshCount++;
                 this.isRefreshable = false; // Set so that if we 401 during refresh request, we hit the above block
                 await this.refreshAuth();
-                // this.isRefreshable = true;// Set so that we can retry later? in case it's a fast expiring auth
                 this.refreshCount = 0;
-                return this._request(url, options, i + 1); // Retries
+                return this._request(url, options, i + 1);
             }
         }
 
-        // If the error wasn't retried, throw.
         if (status >= 400) {
             throw await FetchError.create({
                 resource: encodedUrl,
@@ -179,7 +176,7 @@ class Api extends OAuth2Requester {
             filename: fileName,
             knownLength: fileSizeInBytes,
         });
-        form.append('folderId', folderId); // Some variable for folderId, or a default? what's root?
+        form.append('folderId', folderId);
         form.append('fileName', fileName);
 
         const options = {

@@ -41,15 +41,6 @@ describe.skip('Terminus Entity Manager', () => {
         });
         chai.assert.hasAllKeys(ids, ['credential_id', 'entity_id', 'type']);
 
-        // Don't need these. Entity should already be created
-        // const options = await manager.getEntityOptions();
-
-        // const entity = await manager.findOrCreateEntity({
-        //     credential_id: ids.credential_id,
-        //     [options[0].key]: options[0].options[0],
-        //     // organization_id: ""
-        // });
-
         manager = await Manager.getInstance({
             entityId: ids.entity_id,
             userId: this.userManager.getUserId(),
@@ -127,6 +118,5 @@ describe.skip('Terminus Entity Manager', () => {
         } catch (e) {
             e.message.should.include('E11000 duplicate key error');
         }
-        // chai.assert.hasAllKeys(ids, ['credential_id', 'entity_id', 'type']);
     });
 });

@@ -122,9 +122,7 @@ class Api extends OAuth2Requester {
         if (metadataBody) {
             options.body = metadataBody;
             options.headers['Content-Type'] = 'application/json; charset=UTF-8';
-            // TODO: might require adding Content-Length
         }
-        // if file exists already, this needs to be a _put
         return this._post(options);
     }
 

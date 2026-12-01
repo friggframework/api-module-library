@@ -51,7 +51,6 @@ class Manager extends ModuleManager {
         return instance;
     }
 
-    // Change to whatever your api uses to return identifying information
     async testAuth() {
         let validAuth = false;
         const authRequests = [
@@ -89,8 +88,6 @@ class Manager extends ModuleManager {
         const code = get(params.data, 'code', null);
         const loyalty_api_key = get(params.data, 'loyalty_api_key', null);
         const loyalty_guid = get(params.data, 'loyalty_guid', null);
-        // const appKey = get(params.data, 'app_key', null);
-        // vv TDOO temporary for specific implementation override. Don't do this at home.
         const appKey = get(params.data, 'store_id', null);
         this.api.coreApi.store_id = store_id;
         this.api.coreApi.apiKeySecret = secret;
@@ -187,7 +184,6 @@ class Manager extends ModuleManager {
             Object.keys(updatedToken).forEach(
                 (k) => updatedToken[k] == null && delete updatedToken[k]
             );
-            // TODO-new globally... multiple credentials should be allowed, this is 1:1
             if (!this.credential) {
                 let credentialSearch = await Credential.find({
                     user: this.userId.toString(),
@@ -201,7 +197,6 @@ class Manager extends ModuleManager {
                         {useFindAndModify: true, new: true}
                     );
                 } else {
-                    // Handling multiple credentials found with an error for the time being
                     debug(
                         'Multiple credentials found with the same client ID:'
                     );
@@ -225,10 +220,8 @@ class Manager extends ModuleManager {
     }
 
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);

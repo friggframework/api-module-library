@@ -17,7 +17,6 @@ nock.back.fixtures = path.join(
     'mocks',
     'requests'
 );
-// nock.back.setMode('record');
 
 describe('ActiveCampaign API', () => {
     let testedApi;
@@ -145,8 +144,6 @@ describe('ActiveCampaign API', () => {
             };
 
             const res = await testedApi.bulkContactImport(body);
-            //res.should.have.property('success', 1)
-            //res.should.have.property('message', 'Contact import queued')
         });
     });
 

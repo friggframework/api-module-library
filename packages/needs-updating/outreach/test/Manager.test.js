@@ -80,7 +80,6 @@ describe.skip('Outreach Manager', () => {
 
     describe('getAuthorizationRequirements tests', () => {
         it('should return authorization requirements of username and password', async () => {
-            // Check authorization requirements
             const res = await manager.getAuthorizationRequirements();
             expect(res.type).toBe('oauth2');
             chai.assert.hasAllKeys(res, ['url', 'type']);
@@ -95,7 +94,6 @@ describe.skip('Outreach Manager', () => {
     });
 
     describe('getEntityOptions tests', () => {
-        // NA
     });
 
     describe('findOrCreateEntity tests', () => {

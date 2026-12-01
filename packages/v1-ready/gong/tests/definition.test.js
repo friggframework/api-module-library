@@ -31,13 +31,10 @@ describe('Gong Definition', () => {
                 'user-1'
             );
 
-            // Same key → same id (idempotent linkage).
             expect(entity.identifiers.externalId).toBe(
                 credential.identifiers.externalId
             );
-            // Never the raw key.
             expect(entity.identifiers.externalId).not.toBe('secret-key');
-            // sha256 hex.
             expect(entity.identifiers.externalId).toMatch(/^[a-f0-9]{64}$/);
             expect(entity.identifiers.userId).toBe('user-1');
         });
@@ -101,10 +98,8 @@ describe('Gong Definition', () => {
                 access_key_secret: 'secret-xyz',
             });
 
-            // The request-wiring the header is built from.
             expect(api.username).toBe('ak-123');
             expect(api.password).toBe('secret-xyz');
-            // Gong-native names kept in sync for fingerprinting/persistence.
             expect(api.access_key).toBe('ak-123');
             expect(api.access_key_secret).toBe('secret-xyz');
         });
@@ -140,7 +135,6 @@ describe('Gong Definition', () => {
                 access_key_secret: 'SK',
             });
 
-            // BasicAuthRequester builds Base64(username:password) from these.
             expect(api.username).toBe('AK');
             expect(api.password).toBe('SK');
             expect(

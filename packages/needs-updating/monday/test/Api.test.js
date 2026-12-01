@@ -42,10 +42,6 @@ describe('Monday API', () => {
             expect(response.data).toHaveProperty('boards');
             expect(response.data).toHaveProperty('boards[0].name');
 
-            // not sure what this does or why it's important to the test..
-            // but it keeps failing, so commenting out
-            // await mondayApi.query({ query: '{boards { name }}' });
-
             return response;
         });
     });

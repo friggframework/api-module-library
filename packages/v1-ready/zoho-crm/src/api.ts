@@ -319,8 +319,6 @@ export class Api extends OAuth2Requester {
                 query: params,
             });
         } catch (error: any) {
-            // Zoho returns 204 No Content with empty body when no results found
-            // This causes JSON parsing to fail with "Unexpected end of JSON input"
             if (error?.message?.includes('Unexpected end of JSON input') ||
                 error?.message?.includes('invalid json response body')) {
                 return { data: [], info: undefined };
@@ -374,7 +372,6 @@ export class Api extends OAuth2Requester {
                 query: params,
             });
         } catch (error: any) {
-            // Zoho returns 204 No Content with empty body when no results found
             if (error?.message?.includes('Unexpected end of JSON input') ||
                 error?.message?.includes('invalid json response body')) {
                 return { data: [], info: undefined };
@@ -428,7 +425,6 @@ export class Api extends OAuth2Requester {
                 query: params,
             });
         } catch (error: any) {
-            // Zoho returns 204 No Content with empty body when no results found
             if (error?.message?.includes('Unexpected end of JSON input') ||
                 error?.message?.includes('invalid json response body')) {
                 return { data: [], info: undefined };
@@ -598,7 +594,6 @@ export class Api extends OAuth2Requester {
             throw new Error('Body must contain watch array');
         }
 
-        // Validate each watch item
         body.watch.forEach((item, index) => {
             if (!item.channel_id) {
                 throw new Error(`watch[${index}].channel_id is required`);
@@ -644,7 +639,6 @@ export class Api extends OAuth2Requester {
             throw new Error('Body must contain watch array');
         }
 
-        // Validate each watch item
         body.watch.forEach((item, index) => {
             if (!item.channel_id) {
                 throw new Error(`watch[${index}].channel_id is required`);

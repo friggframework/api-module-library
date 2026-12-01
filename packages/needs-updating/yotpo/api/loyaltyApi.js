@@ -37,9 +37,6 @@ class loyaltyApi extends ApiKeyRequester {
         this.GUID = guid;
     }
 
-    /*
-     * Customers
-     * */
     async listRecentCustomers(params) {
         const opts = {
             url: `${this.baseUrl}${this.URLs.customers.listRecent}`,
@@ -67,9 +64,6 @@ class loyaltyApi extends ApiKeyRequester {
         return this._get(opts);
     }
 
-    /*
-     * Orders
-     * */
     async createOrder(params) {
         const opts = {
             url: `${this.baseUrl}${this.URLs.orders.create}`,
@@ -78,9 +72,6 @@ class loyaltyApi extends ApiKeyRequester {
         return this._post(opts);
     }
 
-    /*
-     * Actions
-     * */
     async recordCustomerAction(params) {
         const opts = {
             url: `${this.baseUrl}${this.URLs.actions.record}`,
@@ -97,9 +88,6 @@ class loyaltyApi extends ApiKeyRequester {
         return this._post(opts);
     }
 
-    /*
-     * Campaigns
-     * */
     async listActiveCampaigns(params) {
         const opts = {
             url: `${this.baseUrl}${this.URLs.campaigns.list}`,

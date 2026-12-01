@@ -219,13 +219,6 @@ class Api extends ApiKeyRequester {
         return this._delete(options);
     }
 
-    /*async _listAll(path) {
-        const options = {
-            url: this.baseURL + path,
-        };
-        const res = await this._get(options);
-        return res;
-    }*/
 }
 
 module.exports = {Api};

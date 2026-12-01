@@ -7,10 +7,6 @@ class Api extends OAuth2Requester {
         super(params);
         this.backOff = [1, 3];
         this.baseUrl = 'https://graph.microsoft.com/v1.0';
-        // Parent class already expects
-        // client_id, client_secret, redirect_uri, scope to be passed in
-        // Storing and passing in the above should be the responsibility of the
-        // caller/developer importing this/any api class.
 
         // Setting to 'common'  by default since that's the most likely tenant we'll want/need
         this.tenant_id = get(params, 'tenant_id', 'common');
@@ -171,7 +167,6 @@ class Api extends OAuth2Requester {
         return response;
     }
 
-    // Upload small files in one go
     async uploadFile(query, filename, buffer) {
         const params = this.buildParams(query);
         params.filename = filename;
@@ -187,8 +182,6 @@ class Api extends OAuth2Requester {
         return this._put(options, false);
     }
 
-    // Returns link to which a file can uploaded
-    // in chunks
     async createUploadSession(query, filename) {
         const params = this.buildParams(query);
         params.filename = filename;
@@ -208,7 +201,6 @@ class Api extends OAuth2Requester {
         return this._post(options);
     }
 
-    // Upload large file in chunks
     async uploadFileWithSession(url, size, stream) {
         const responses = [];
         let current = 0;

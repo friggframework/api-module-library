@@ -8,7 +8,7 @@ const Definition = {
     getName: function () {
         return config.name
     },
-    moduleName: config.name,//maybe not required
+    moduleName: config.name,
     requiredAuthMethods: {
         getToken: async function (api, params) {
             if (params) {

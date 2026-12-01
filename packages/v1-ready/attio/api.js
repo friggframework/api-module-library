@@ -5,7 +5,6 @@ class Api extends OAuth2Requester {
         super(params);
         this.baseUrl = 'https://api.attio.com/v2';
 
-        // OAuth2 endpoints with required query parameters
         this.authorizationUri = encodeURI(
             `https://app.attio.com/authorize?client_id=${this.client_id}&redirect_uri=${this.redirect_uri}&response_type=code&scope=${this.scope}&state=${this.state}`
         );

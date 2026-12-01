@@ -66,7 +66,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Skipping tests... inherited with bugs, needs refactor
     describe.skip('HS Deals', () => {
         it('should return a deal by id', async () => {
             const deal_id = '2022088696';
@@ -87,7 +86,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Some tests skipped ... inherited with bugs, needs refactor
     describe('HS Companies', () => {
         let createRes;
         beforeAll(async () => {
@@ -111,8 +109,6 @@ describe(`${config.label} API tests`, () => {
             const company_id = createRes.id;
             const response = await api.getCompanyById(company_id);
             expect(response.id).toBe(company_id);
-            // expect(response.properties.domain).to.eq('golabstech.com');
-            // expect(response.properties.name).to.eq('Golabs');
         });
 
         it('should list Companies', async () => {
@@ -154,11 +150,9 @@ describe(`${config.label} API tests`, () => {
         })
 
         it('should delete a company', async () => {
-            // Hope the after works!
         });
     });
 
-    // Skipping tests... inherited with bugs, needs refactor
     describe.skip('HS Companies BATCH', () => {
         let createResponse;
         beforeAll(async () => {
@@ -226,7 +220,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Some tests skipped ... inherited with bugs, needs refactor
     describe('HS Contacts', () => {
         let createResponse;
 
@@ -268,7 +261,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // Skipping tests... inherited with bugs, needs refactor
     describe.skip('HS Contacts BATCH', () => {
         let createResponse;
         beforeAll(async () => {
@@ -617,7 +609,6 @@ describe(`${config.label} API tests`, () => {
             expect(response.status).toBe(204);
         })
 
-        // BATCH TESTS
         const batchSize = 100;
         let createdBatch;
         it('Should bulk create a batch of objects', async () => {

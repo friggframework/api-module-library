@@ -14,7 +14,6 @@ const LIMITS_LINK = {
 };
 
 class Api extends OAuth2Requester {
-    // URL-unreserved and outside the base64url alphabet.
     static STATE_VERIFIER_DELIMITER = '~';
 
     static DEFINITIVE_TOKEN_ERRORS = new Set([
@@ -79,10 +78,6 @@ class Api extends OAuth2Requester {
     }
 
     getAuthorizationUri() {
-        // Recreate oauth2 with a fresh PKCE verifier for this auth flow only.
-        // We don't keep useVerifier: true on the long-lived instance because
-        // jsforce would send the stale verifier on every token refresh, which
-        // Salesforce rejects with "unexpected code verifier".
         this.oauth2 = new jsforce.OAuth2({
             clientId: this.client_id,
             clientSecret: this.client_secret,
@@ -167,12 +162,7 @@ class Api extends OAuth2Requester {
             expiration: this.conn.expiration,
             instanceUrl: this.conn.instanceUrl,
         };
-        // Set the instance URL because I'm not sure this gets set... Access and Refresh get set by setTokens,
-        //   which then invokes `notify` to do the token update in the DB. The idea, though, is that auth and refresh
-        //   automatically re-set the access token for future requests of the instance of the class and tells the
-        //   delegate to update the DB for future requests.
         this.instanceUrl = this.conn.instanceUrl;
-        // Clear verifier so it is not sent on future token refreshes
         this.oauth2.codeVerifier = null;
         this.conn.oauth2.codeVerifier = null;
         await this.setTokens(OAuthDetails);

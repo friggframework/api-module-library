@@ -46,7 +46,6 @@ describe('should make Gorgias requests through the Gorgias Manager', async () =>
             manager.credential._id
         );
         const removeEntity = await manager.entityMO.delete(manager.entity._id);
-        // await disconnectFromDatabase();
     });
 
     it('should go through Oauth flow', async () => {

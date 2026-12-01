@@ -1,4 +1,3 @@
-// Scaffolded from
 const _ = require('lodash');
 const {Api} = require('./api');
 const {Entity} = require('./models/entity');
@@ -124,17 +123,12 @@ class Manager extends ModuleManager {
     }
 
     async testAuth() {
-        // TODO - this method doesn't exist in API
         await this.api.getUserDetails();
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);

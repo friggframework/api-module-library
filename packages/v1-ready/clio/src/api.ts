@@ -31,7 +31,6 @@ import {
     ListMattersParams,
 } from './types';
 
-// Each region is a separate Clio instance with its own OAuth server and apps
 const REGION_HOSTS: Record<ClioRegion, string> = {
     us: 'https://app.clio.com',
     eu: 'https://eu.app.clio.com',
@@ -82,7 +81,6 @@ export class Api extends OAuth2Requester {
             client_secret: this.client_secret,
         };
         this.regionalCredentials = get(params, 'regional_credentials', {});
-        // Entities saved without a region (null or '') are US accounts
         this.setRegion((get(params, 'region', null) || 'us') as ClioRegion);
 
         this.URLs = {
@@ -138,8 +136,6 @@ export class Api extends OAuth2Requester {
         this.tokenUri = `${host}/oauth/token`;
     }
 
-    // ==================== User ====================
-
     /**
      * Get current authenticated user info
      */
@@ -149,8 +145,6 @@ export class Api extends OAuth2Requester {
             headers: CLIO_HEADERS,
         });
     }
-
-    // ==================== Contacts ====================
 
     /**
      * List contacts with optional filtering
@@ -206,8 +200,6 @@ export class Api extends OAuth2Requester {
             ...(params && Object.keys(params).length > 0 && { query: params }),
         });
     }
-
-    // ==================== Notes ====================
 
     /**
      * List notes with optional filtering
@@ -273,8 +265,6 @@ export class Api extends OAuth2Requester {
         });
     }
 
-    // ==================== Communications (Call Logging) ====================
-
     /**
      * List communications with optional filtering
      */
@@ -338,8 +328,6 @@ export class Api extends OAuth2Requester {
             headers: CLIO_HEADERS,
         });
     }
-
-    // ==================== Webhooks ====================
 
     /**
      * List webhooks
@@ -448,7 +436,6 @@ export class Api extends OAuth2Requester {
             .update(payload)
             .digest('hex');
 
-        // Check lengths match before comparing to prevent timingSafeEqual from throwing
         if (signature.length !== expectedSignature.length) {
             return false;
         }
@@ -458,8 +445,6 @@ export class Api extends OAuth2Requester {
             Buffer.from(expectedSignature),
         );
     }
-
-    // ==================== Custom Actions (Click-to-Call) ====================
 
     /**
      * List custom actions
@@ -522,7 +507,6 @@ export class Api extends OAuth2Requester {
             return false;
         }
 
-        // Check lengths match before comparing to prevent timingSafeEqual from throwing
         if (nonce.length !== expectedNonce.length) {
             return false;
         }
@@ -532,8 +516,6 @@ export class Api extends OAuth2Requester {
             Buffer.from(expectedNonce),
         );
     }
-
-    // ==================== Matters ====================
 
     /**
      * List matters with optional filtering
@@ -575,8 +557,6 @@ export class Api extends OAuth2Requester {
             ...(params && Object.keys(params).length > 0 && { query: params }),
         });
     }
-
-    // ==================== Pagination Helpers ====================
 
     /**
      * Generic pagination helper that fetches all pages of a paginated endpoint

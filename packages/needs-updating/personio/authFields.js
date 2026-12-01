@@ -18,7 +18,7 @@ const AuthFields = {
                 title: 'Client secret',
             },
             companyId: {
-                type: 'number', // not sure if this is the correct type name?
+                type: 'number',
                 title: 'Company ID',
             },
             accessToken: {

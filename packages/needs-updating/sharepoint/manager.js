@@ -12,17 +12,13 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return Config.name;
     }
 
     static async getInstance(params) {
         const instance = new this(params);
-        // All async code here
 
-        // initializes the Api
         const sharepointParams = {
             client_id: process.env.SHAREPOINT_CLIENT_ID,
             client_secret: process.env.SHAREPOINT_CLIENT_SECRET,
@@ -70,11 +66,6 @@ class Manager extends ModuleManager {
         if (!authCheck) throw new Error('Authentication failed');
 
         const userDetails = await this.api.getUser();
-        // TODO determine if there's a good flag to make for this, where we have individual tokens vs. org/tenant tokens
-        //  The issue here is that the Entity should reflect "on whose behalf are we making api requests", and in the
-        //  individual user case, it's a user. In the org/tenant case, it's a tenant.
-        //  The catch is that personal microsoft users do not have an org. So the graph API throws a 500 error.
-        // const orgDetails = await this.api.getOrganization();
 
         await this.findOrCreateEntity({
             externalId: userDetails.id,
@@ -91,14 +82,11 @@ class Manager extends ModuleManager {
         const externalId = get(params, 'externalId');
         const name = get(params, 'name');
 
-        // TODO-new... this doesn't allow for multiple entities for a specific User.
         const search = await Entity.find({
             user: this.userId,
             externalId,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 credential: this.credential.id,
                 user: this.userId,
@@ -123,8 +111,6 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async receiveNotification(notifier, delegateString, object = null) {
         if (notifier instanceof Api) {
             if (delegateString === this.api.DLGT_TOKEN_UPDATE) {
@@ -138,7 +124,6 @@ class Manager extends ModuleManager {
                 Object.keys(updatedToken).forEach(
                     (k) => updatedToken[k] == null && delete updatedToken[k]
                 );
-                // TODO-new globally... multiple credentials should be allowed, this is 1:1
                 if (!this.credential) {
                     let credentialSearch = await Credential.find({
                         user: this.userId.toString(),
@@ -152,7 +137,6 @@ class Manager extends ModuleManager {
                             {useFindAndModify: true, new: true}
                         );
                     } else {
-                        // Handling multiple credentials found with an error for the time being
                         debug(
                             'Multiple credentials found with the same user ID: ' + this.userId
                         );
@@ -174,12 +158,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    // TODO-new (globally) normalize "deauthorization"
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await Entity.findByUserId(this.userId);
         if (entity.credential) {
             await Credential.delete(entity.credential);

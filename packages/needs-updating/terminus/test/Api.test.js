@@ -11,7 +11,6 @@ describe.skip('Terminus API', () => {
     describe('Terminus Folders', () => {
         let folder_id;
         beforeAll(async () => {
-            // Create a folder
             let body = {
                 folderName: 'Unit Testing - ' + moment().format('x'),
                 folderAccess: 'PUBLIC',
@@ -24,7 +23,6 @@ describe.skip('Terminus API', () => {
         });
 
         it('should create a folder', async () => {
-            // Hope the before works!
         });
 
         it('should list folders', async () => {
@@ -36,7 +34,6 @@ describe.skip('Terminus API', () => {
         describe('Terminus Account Lists', () => {
             let list_id;
             beforeAll(async () => {
-                // create account list
                 let body = {
                     listName: 'Unit test list',
                     folderId: folder_id,
@@ -49,7 +46,6 @@ describe.skip('Terminus API', () => {
             });
 
             it('should create account list', async () => {
-                // Hope the before works!
             });
 
             it('should list account lists', async () => {
@@ -60,13 +56,10 @@ describe.skip('Terminus API', () => {
 
             describe('Add and remove accounts', () => {
                 beforeAll(async () => {
-                    // Add account to list
                     let body = {
                         accounts: [
                             {
                                 id: process.env.TERMINUS_TEST_ACCOUNT_ID,
-                                // crmOrgId: process.env.TERMINUS_CRM_ORG_ID,
-                                // crmType: process.env.TERMINUS_CRM_TYPE,
                             },
                         ],
                     };
@@ -83,7 +76,6 @@ describe.skip('Terminus API', () => {
                 });
 
                 it('should add an account to a list', async () => {
-                    // Hope the before works!
                 });
 
                 it('should remove an account from a list', async () => {
@@ -91,8 +83,6 @@ describe.skip('Terminus API', () => {
                         accounts: [
                             {
                                 id: process.env.TERMINUS_TEST_ACCOUNT_ID,
-                                // crmOrgId: process.env.TERMINUS_CRM_ORG_ID,
-                                // crmType: process.env.TERMINUS_CRM_TYPE,
                             },
                         ],
                     };

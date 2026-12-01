@@ -14,8 +14,6 @@ class Api extends OAuth2Requester {
         this.client_id = process.env.GORGIAS_CLIENT_ID;
         this.client_secret = process.env.GORGIAS_CLIENT_SECRET;
         this.redirect_uri = `${process.env.REDIRECT_URI}/gorgias?account=${this.subdomain}`;
-        // this.redirect_uri = `https://www.example.com/redirect/gorgias?account=${this.subdomain}`;
-        // this.redirect_uri = `https://demo-staging.friggframework.org/redirect/gorgias?account=${this.subdomain}`;
         this.scopes = process.env.GORGIAS_SCOPES;
 
         this.URLs = {
@@ -32,7 +30,6 @@ class Api extends OAuth2Requester {
         };
 
         this.authorizationUri = encodeURI(
-            // `${this.baseUrl}/oauth/authorize?response_type=code&client_id=${this.client_id}&redirect_uri=${this.redirect_uri}&scope=${this.scopes}&state=kxzcjhvwaasdbnfrtlkxu9ih&nonce=asdhaviopnawerfbsdnsfadkgfho`
             `https://{{subdomain}}.gorgias.com/oauth/authorize?response_type=code&client_id=${this.client_id}&redirect_uri=${this.redirect_uri}&scope=${this.scopes}&state=kxzcjhvwaasdbnfrtlkxu9ih&nonce=${nonce}`
         );
         this.tokenUri = `${this.baseUrl}/oauth/token`;
@@ -90,8 +87,6 @@ class Api extends OAuth2Requester {
         return response;
     }
 
-    // *********************** Requests *********************** //
-
     async getAccountDetails() {
         const res = await this._get({
             url: `${this.baseUrl}${this.URLs.getAccountDetails}`,
@@ -101,8 +96,6 @@ class Api extends OAuth2Requester {
         });
         return res;
     }
-
-    // *********************** Tickets *********************** //
 
     async createTicket(body) {
         const options = {
@@ -157,8 +150,6 @@ class Api extends OAuth2Requester {
         return this._put(options);
     }
 
-    // *********************** Customers *********************** //
-
     async createCustomer(body) {
         const options = {
             url: this.baseUrl + this.URLs.customers,
@@ -211,8 +202,6 @@ class Api extends OAuth2Requester {
         };
         return this._put(options);
     }
-
-    // *********************** Integrations *********************** //
 
     async createIntegration(body) {
         const options = {
@@ -268,8 +257,6 @@ class Api extends OAuth2Requester {
         return this._put(options);
     }
 
-    // *********************** Widgets *********************** //
-
     async createWidget(body) {
         const options = {
             url: this.baseUrl + this.URLs.widgets,
@@ -323,8 +310,6 @@ class Api extends OAuth2Requester {
         };
         return this._put(options);
     }
-
-    // *********************** Widgets *********************** //
 
     async uploadWidgetIcon(body) {
         const form = new FormData();

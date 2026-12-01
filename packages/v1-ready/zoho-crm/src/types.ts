@@ -68,7 +68,7 @@ export interface ZohoContact {
     Lead_Source?: string;
     Created_Time?: string;
     Modified_Time?: string;
-    [key: string]: any; // Allow custom fields
+    [key: string]: any;
 }
 
 export interface ZohoLead {
@@ -90,7 +90,7 @@ export interface ZohoLead {
     Converted_Date_Time?: string;
     Created_Time?: string;
     Modified_Time?: string;
-    [key: string]: any; // Allow custom fields
+    [key: string]: any;
 }
 
 export interface ZohoAccount {

@@ -17,11 +17,6 @@ describe.skip('RollWorks API', () => {
 
         const token = await api.getTokenFromCode(response.data.code);
 
-        // const userDetails = await api.getUserDetails();
-        // const setOrg = await api.setOrganizationId(userDetails.authorizations[0].organization.uuid);
-
-        // let user_id = this.userManager.getUserId();
-        // xbeamManager = await RollWorksManager.getInstance({ entityId: res.body._id, userId: user_id });
     });
 
     describe('Get Organization', () => {
@@ -43,7 +38,6 @@ describe.skip('RollWorks API', () => {
                 domains: ['test.com'],
             });
             const response = await api.getTargetAccounts();
-            // TODO Move to after
             const deleteResponse = await api.deleteTargetAccount(
                 createResponse.eid
             );
@@ -124,7 +118,6 @@ describe.skip('RollWorks API', () => {
                 name: 'Report Name',
                 domains: ['test.com'],
             });
-            // TODO Move to after
             const deleteResponse = await api.deleteTargetAccount(response.eid);
             expect(deleteResponse).toHaveProperty('status', 204);
             expect(response).toHaveProperty('name');

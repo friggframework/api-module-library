@@ -7,16 +7,11 @@ class Api extends OAuth2Requester {
         this.refresh_token = get(params, 'refresh_token', null);
         this.baseURL = process.env.AIRWALLEX_BASE_URL;
 
-        //this.api_key = process.env.AIRWALLEX_API_KEY;
         this.api_key = get(params, 'api_key', null);
-        //this.client_id = process.env.AIRWALLEX_CLIENT_ID;
         this.client_id = get(params, 'client_id', null);
         this.client_secret = process.env.AIRWALLEX_CLIENT_SECRET;
 
         this.accessTokenUri = `${this.baseURL}/api/v1/authentication/login`;
-
-        //this.authorizationUri = ...
-        //this.tokenUri = ...
 
         this.URLs = {
             transactions: '/api/v1/financial_transactions',
@@ -46,7 +41,6 @@ class Api extends OAuth2Requester {
         };
     }
 
-    //Remove both getTokenFromApiKey and refreshAuth when ready for OAuth2
     async getTokenFromApiKey() {
         const options = {
             url: this.accessTokenUri,

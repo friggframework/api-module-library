@@ -13,11 +13,8 @@ class Api extends ApiKeyRequester {
     constructor(params = {}) {
         super(params);
 
-        // Quo/OpenPhone uses the Authorization header with the raw key.
         this.api_key_name = 'Authorization';
 
-        // Accept either `api_key` or `access_token` (Frigg credential persistence
-        // uses access_token for API-key modules by convention).
         const apiKey =
             get(params, 'api_key', null) ||
             get(params, 'access_token', null) ||
@@ -32,25 +29,19 @@ class Api extends ApiKeyRequester {
             'https://api.openphone.com/v1';
 
         this.URLs = {
-            // Calls
             calls: '/calls',
             callById: (id) => `/calls/${id}`,
             callRecordings: (callId) => `/call-recordings/${callId}`,
             callTranscript: (callId) => `/call-transcripts/${callId}`,
             callSummary: (callId) => `/call-summaries/${callId}`,
-            // Messages
             messages: '/messages',
             messageById: (id) => `/messages/${id}`,
-            // Contacts
             contacts: '/contacts',
             contactById: (id) => `/contacts/${id}`,
-            // Phone numbers
             phoneNumbers: '/phone-numbers',
             phoneNumberById: (id) => `/phone-numbers/${id}`,
-            // Users
             users: '/users',
             userById: (id) => `/users/${id}`,
-            // Webhooks
             webhooks: '/webhooks',
             webhookById: (id) => `/webhooks/${id}`,
             webhookCalls: '/webhooks/calls',
@@ -59,8 +50,6 @@ class Api extends ApiKeyRequester {
             webhookCallTranscripts: '/webhooks/call-transcripts',
         };
     }
-
-    // ---- Phone numbers / users (used for auth test + resolving IDs) ----
 
     async listPhoneNumbers(query = {}) {
         return this._get({ url: this.baseUrl + this.URLs.phoneNumbers, query });
@@ -77,8 +66,6 @@ class Api extends ApiKeyRequester {
     async getUser(id) {
         return this._get({ url: this.baseUrl + this.URLs.userById(id) });
     }
-
-    // ---- Calls ----
 
     /**
      * List calls.
@@ -106,8 +93,6 @@ class Api extends ApiKeyRequester {
         return this._get({ url: this.baseUrl + this.URLs.callSummary(callId) });
     }
 
-    // ---- Messages ----
-
     /**
      * List messages.
      * @param {object} query - phoneNumberId (required, ^PN...), participants[]
@@ -130,8 +115,6 @@ class Api extends ApiKeyRequester {
         });
     }
 
-    // ---- Contacts ----
-
     async listContacts(query = {}) {
         return this._get({ url: this.baseUrl + this.URLs.contacts, query });
     }
@@ -147,8 +130,6 @@ class Api extends ApiKeyRequester {
             body,
         });
     }
-
-    // ---- Webhooks ----
 
     async listWebhooks(query = {}) {
         return this._get({ url: this.baseUrl + this.URLs.webhooks, query });

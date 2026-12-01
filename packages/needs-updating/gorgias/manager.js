@@ -17,15 +17,12 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return Config.name;
     }
 
     static async getInstance(params) {
         const instance = new this(params);
-        // initializes the Api
         const apiParams = {delegate: instance};
 
         if (params.entityId) {
@@ -127,13 +124,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);
@@ -184,7 +177,6 @@ class Manager extends ModuleManager {
                             );
                         }
                     } else {
-                        // Handling multiple credentials found with an error for the time being
                         let message = `Multiple credentials found with the same account: ${this.api.subdomain}`;
                         debug(message);
                         throw new Error(message);

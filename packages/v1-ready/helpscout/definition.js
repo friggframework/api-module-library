@@ -44,8 +44,6 @@ const Definition = {
         client_id: process.env.HELPSCOUT_CLIENT_ID,
         client_secret: process.env.HELPSCOUT_CLIENT_SECRET,
         redirect_uri: `${process.env.REDIRECT_URI}/helpscout`,
-        // HELP SCOUT doesn't provide any information about scopes
-        // scope: process.env.HELPSCOUT_SCOPE,
     }
 };
 

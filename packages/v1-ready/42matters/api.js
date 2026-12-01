@@ -20,7 +20,6 @@ class Api extends ApiKeyRequester {
         }
         this.URLs = {}
         this.generateUrls();
-        // v1 schema json
         this.v1BaseUrl = 'https://data.42matters.com/api/';
         this.v1Endpoints = {
             androidCountries: 'meta/android/apps/app_countries.json',
@@ -70,8 +69,6 @@ class Api extends ApiKeyRequester {
             },
         };
     }
-
-    // API METHODS
 
     async getAccountStatus() {
         const options = {

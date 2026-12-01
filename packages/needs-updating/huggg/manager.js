@@ -52,7 +52,7 @@ class Manager extends ModuleManager {
             url: null,
             type: ModuleConstants.authType.basic,
             data: {
-                fields: AuthFields.hugggAuthorizationFields, //TODO Let's refactor to use JSON Schema
+                fields: AuthFields.hugggAuthorizationFields,
             },
         };
     }
@@ -62,7 +62,6 @@ class Manager extends ModuleManager {
         this.api.username = get(params, 'username');
         this.api.password = get(params, 'password');
         await this.api.getTokenFromUsernamePassword();
-        //TODO add async testAuth()
 
         const credentials = await this.credentialMO.list({user: this.userId});
         const entitySearch = await this.entityMO.list({user: this.userId});

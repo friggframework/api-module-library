@@ -21,8 +21,6 @@ const mocks = {
         return tokenResponse
     }
 }
-//testAutherDefinition(Definition, mocks)
-
 
 describe(`${Definition.moduleName} Module Live Tests`, () => {
     let module, authUrl;

@@ -18,8 +18,6 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return Config.name;
     }
@@ -27,7 +25,6 @@ class Manager extends ModuleManager {
     static async getInstance(params) {
         const instance = new this(params);
 
-        // initializes the Api
         const terminusParams = {delegate: instance};
         if (params.entityId) {
             try {
@@ -55,11 +52,8 @@ class Manager extends ModuleManager {
 
     async getAuthorizationRequirements(params) {
         return {
-            // url: await this.api.getAuthUri(),
             type: ModuleConstants.authType.apiKey,
             jsonSchema: {
-                // "title": "Authorization Credentials",
-                // "description": "A simple form example.",
                 type: 'object',
                 required: ['api_key'],
                 properties: {
@@ -79,7 +73,6 @@ class Manager extends ModuleManager {
     }
 
     async processAuthorizationCallback(params) {
-        // Create credential and entity?
         const api_key = get(params.data, 'apiKey');
         await this.api.setApiKey(api_key);
         const isValid = await this.testAuth();
@@ -88,7 +81,6 @@ class Manager extends ModuleManager {
             const credentialSearch = await this.credentialMO.list({
                 user: this.userId,
             });
-            // If found, then credential key should match
             if (credentialSearch.length === 1) {
                 if (credentialSearch[0].apiKey !== api_key) {
                     credential = await this.credentialMO.update(
@@ -118,7 +110,6 @@ class Manager extends ModuleManager {
                 }
             }
 
-            // If not found, then create credential and entity
             if (credentialSearch.length === 0) {
                 credential = await this.credentialMO.create({
                     apiKey: api_key,
@@ -129,7 +120,6 @@ class Manager extends ModuleManager {
                 });
             }
 
-            //This shouldn't happen
             if (credentialSearch.length > 1) {
                 throw new Error(
                     "Shouldn't have more than one credential per user ID"
@@ -144,13 +134,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api({});
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);
@@ -161,36 +147,6 @@ class Manager extends ModuleManager {
 
     // Likely never invoked, as there isn't anything to invoke it yet
     async receiveNotification(notifier, delegateString, object = null) {
-        // if (notifier instanceof Api) {
-        //     if (delegateString === this.api.DLGT_TOKEN_UPDATE) {
-        //         console.log(`should update the api key: ${object}`);
-        //         const updatedToken = {
-        //             apiKey: this.api.apiKey
-        //         };
-        //         let entity = await this.entityMO.getByUserId(this.userId);
-        //         if (!entity) {
-        //             entity = await this.entityMO.create({
-        //                 user: this.userId,
-        //             });
-        //         }
-        //         let { credential } = entity;
-        //         if (!credential) {
-        //             credential = await this.credentialMO.create(
-        //                 updatedToken
-        //             );
-        //         } else {
-        //             credential = await this.credentialMO.update(
-        //                 credential,
-        //                 updatedToken
-        //             );
-        //         }
-        //         await this.entityMO.update(entity.id, { credential });
-        //     }
-        //     if (delegateString === this.api.DLGT_TOKEN_DEAUTHORIZED) {
-        //         await this.deauthorize();
-        //         console.log(this.checkUserAuthorized());
-        //     }
-        // }
     }
 }
 

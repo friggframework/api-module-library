@@ -26,7 +26,6 @@ class Api extends ApiKeyRequester {
         super(params);
         this.baseUrl = 'https://api.fireflies.ai/graphql';
 
-        // Accept the key under any of the common param names.
         const apiKey =
             get(params, 'api_key', null) ||
             get(params, 'access_token', null) ||
@@ -101,8 +100,6 @@ class Api extends ApiKeyRequester {
         return response ? response.data : undefined;
     }
 
-    // ---- Auth / identity ------------------------------------------------
-
     /**
      * The authenticated user. Used by the module's auth-test / entity flow.
      * `query { user { user_id name email } }`
@@ -119,8 +116,6 @@ class Api extends ApiKeyRequester {
         const data = await this.graphql(query);
         return data ? data.user : undefined;
     }
-
-    // ---- Transcripts ----------------------------------------------------
 
     /**
      * List meeting transcripts, newest first. All args optional.

@@ -107,7 +107,6 @@ describe('Quo Api (offline)', () => {
             deleteSpy = jest.spyOn(api, '_delete').mockResolvedValue({});
         });
 
-        // ---- GET endpoints: [method, args, expected {url, query?}] ----
         const GET_CASES = [
             ['getCall', ['AC1'], { url: `${BASE}/calls/AC1` }],
             ['getCallRecordings', ['AC1'], { url: `${BASE}/call-recordings/AC1` }],
@@ -155,7 +154,6 @@ describe('Quo Api (offline)', () => {
             }
         );
 
-        // ---- POST endpoints: [method, bodyArg, expectedUrl] ----
         const POST_CASES = [
             ['sendMessage', { content: 'hi', to: ['+15555550100'] }, `${BASE}/messages`],
             ['createContact', { firstName: 'Ada' }, `${BASE}/contacts`],

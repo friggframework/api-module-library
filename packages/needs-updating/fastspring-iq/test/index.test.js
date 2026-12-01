@@ -1,6 +1,5 @@
 const SalesRightAPI = require('../api');
 
-// Make sure that quote's properties are all there and the correct type
 function validateQuote(quoteData) {
     expect(typeof quoteData.id).toBe('string');
     expect(typeof quoteData.organizationId).toBe('string');
@@ -9,14 +8,12 @@ function validateQuote(quoteData) {
     expect(typeof quoteData.createdAt).toBe('string');
 }
 
-// Make sure that webhook's properties are all there and the correct type
 function validateWebhook(webhookData) {
     expect(typeof webhookData.id).toBe('string');
     expect(typeof webhookData.updatedAt).toBe('string');
     expect(typeof webhookData.createdAt).toBe('string');
 }
 
-// Create quote body from Postman example
 const createQuoteBody = {
     name: 'CloudCompany Product Pricing',
     sourceType: '',
@@ -51,23 +48,17 @@ const createQuoteBody = {
     ],
 };
 
-// Update quote body that updates the quote's sourceType to be 'Hi'
 const updateQuoteBody = {
     sourceType: 'Hi',
 };
 
-// Not used currently -- a quote that has an activity attached
-// used to test getting activities for a certain quote
-// const quoteIdWithActivity = '2wrGRi71m';
-
 describe('SalesRight API Class', () => {
-    let newQuoteId; // assigned the new quote's id when a quote is created
-    // let quoteWithTitle; // a quote that has a title, and the title should be queryable when searched for in quotes/search endpoint
-    let createdQuoteWebhookId; // assigned the new webhook's id when a webhook is created for quotes/create
-    let updatedQuoteWebhookId; // assigned the new webhook's id when a webhook is created for quotes/update
-    let quoteActivityWebhookId; // assigned the new webhook's id when a webhook is created for activities/create
+    let newQuoteId;
+    let createdQuoteWebhookId;
+    let updatedQuoteWebhookId;
+    let quoteActivityWebhookId;
     const createdQuoteWebhookUrl =
-        'https://webhook.site/e6fb747c-903d-43f0-a02f-32bf6a8b738c'; // sample webhook url to use for a created quote webhook url
+        'https://webhook.site/e6fb747c-903d-43f0-a02f-32bf6a8b738c';
 
     const api = new SalesRightAPI(
         process.env.SALESRIGHT_EMAIL,
@@ -144,25 +135,8 @@ describe('SalesRight API Class', () => {
         validateQuote(res);
     });
 
-    // Endpoint under construction
-    // it('Should find a Quote', async () => {
-    //     console.log(quoteWithTitle);
-    //     const arr = quoteWithTitle.split(' '); // array of words seperate by spaces
-    //     let res = await api.findQuote(arr[0]);
-    //     console.log(res);
-    //     expect(res).instanceOf(Array);
-    // });
-
-    /* Not in Zapier app
-    it('Should get activities for a given quote', async () => {
-        let res = await api.getActivitiesForQuote(quoteIdWithActivity);
-        expect(res).instanceOf(Array);
-        expect(res[0].quoteId).equal(quoteIdWithActivity);
-    });
-    */
-
     it.skip('Should delete webhooks', async () => {
-        const res = await api.deleteWebhook(createdQuoteWebhookId); // No response
+        const res = await api.deleteWebhook(createdQuoteWebhookId);
         expect(res.status).equal(204);
         await api.deleteWebhook(updatedQuoteWebhookId);
         await api.deleteWebhook(quoteActivityWebhookId);

@@ -16,8 +16,6 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return Config.name;
     }
@@ -25,7 +23,6 @@ class Manager extends ModuleManager {
     static async getInstance(params) {
         const instance = new this(params);
 
-        // initializes the Api
         const rollworksParams = {delegate: instance};
 
         if (params.entityId) {
@@ -84,7 +81,6 @@ class Manager extends ModuleManager {
         this.entity = entity;
 
         return {
-            // id: entity.id,
             credential_id: credentials[0]._id,
             entity_id: entity.id,
             type: Manager.getName(),
@@ -110,8 +106,6 @@ class Manager extends ModuleManager {
             user: this.userId,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 credential: credentialId,
                 user: this.userId,
@@ -129,13 +123,9 @@ class Manager extends ModuleManager {
         );
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);
@@ -147,20 +137,13 @@ class Manager extends ModuleManager {
     async receiveNotification(notifier, delegateString, object = null) {
         if (notifier instanceof Api) {
             if (delegateString === this.api.DLGT_TOKEN_UPDATE) {
-                // todo update the database
                 const updatedToken = {
                     user: this.userId,
                     access_token: this.api.access_token,
                     refresh_token: this.api.refresh_token,
                     expires_at: this.api.accessTokenExpire,
-                    // refreshTokenExpire: this.api.refreshTokenExpire,
                 };
-                // let entity = await this.entityMO.getByUserId(this.userId);
 
-                // if (!entity) {
-                //     entity = await this.entityMO.create({ user: this.userId });
-                // }
-                // let { credential } = entity;
                 const credentials = await this.credentialMO.list({
                     user: this.userId,
                 });
@@ -178,7 +161,6 @@ class Manager extends ModuleManager {
                         updatedToken
                     );
                 }
-                // await this.entityMO.update(entity.id, { credential });
             }
             if (delegateString === this.api.DLGT_TOKEN_DEAUTHORIZED) {
                 await this.deauthorize();

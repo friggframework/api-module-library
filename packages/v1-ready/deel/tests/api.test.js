@@ -14,7 +14,6 @@ describe('Deel API Tests', () => {
 
     const api = new Api(apiParams);
 
-    //Disabling auth flow for speed (access tokens expire after ten years)
     beforeAll(async () => {
         const url = api.getAuthorizationUri();
         const response = await Authenticator.oauth2(url);

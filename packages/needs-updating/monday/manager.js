@@ -15,8 +15,6 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return Config.name;
     }
@@ -24,7 +22,6 @@ class Manager extends ModuleManager {
     static async getInstance(params) {
         let instance = new this(params);
 
-        // initializes the Api
         const mondayParams = {delegate: instance};
 
         if (params.entityId) {
@@ -62,7 +59,6 @@ class Manager extends ModuleManager {
         // Gotta search for credential since it's not returned by the functions
         let credentials = await this.credentialMO.list({user: this.userId});
 
-        // TODO schema?
         if (credentials.length === 0) {
             throw new Error('Credential failed to create');
         }
@@ -84,7 +80,6 @@ class Manager extends ModuleManager {
         this.entity = entity;
 
         return {
-            // id: entity.id,
             credential_id: credentials[0].id,
             entity_id: entity.id,
             type: Manager.getName(),
@@ -110,8 +105,6 @@ class Manager extends ModuleManager {
             externalId: accountId,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             let createObj = {
                 credential: credentialId,
                 user: this.userId,
@@ -128,13 +121,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);
@@ -168,7 +157,6 @@ class Manager extends ModuleManager {
                         updatedToken
                     );
                 }
-                // await this.entityMO.update(entity.id, { credential });
             }
             if (delegateString === this.api.DLGT_TOKEN_DEAUTHORIZED) {
                 await this.deauthorize();

@@ -16,30 +16,23 @@ class Api extends OAuth2Requester {
         this.baseUrl = 'https://app.asana.com/api/1.0';
 
         this.URLs = {
-            // User info
             userInfo: '/openid_connect/userinfo',
 
-            // Projects
             projects: '/projects',
             projectById: (projectId) => `/projects/${projectId}`,
 
-            // Tags
             tags: '/tags',
             tagById: (tagId) => `/tags/${tagId}`,
 
-            // Tasks
             tasks: '/tasks',
             taskById: (taskId) => `/tasks/${taskId}`,
 
-            // Users
             users: '/users',
             userById: (userId) => `/users/${userId}`,
 
-            // Workspaces
             workspaces: '/workspaces',
             workspaceById: (workspaceId) => `/workspaces/${workspaceId}`,
 
-            // Attachments
             attachments: '/attachments',
         };
 
@@ -57,8 +50,6 @@ class Api extends OAuth2Requester {
     }
 
     async getTokenFromCode(code) {
-        // The token request will fail if Bearer header is applied
-        // Therefore,  there happens to be an access_token, remove it
         delete this.access_token;
         return super.getTokenFromCode(code);
     }
@@ -67,7 +58,6 @@ class Api extends OAuth2Requester {
         this.access_token = get(params, 'access_token');
         const newRefreshToken = get(params, 'refresh_token', null);
 
-        // Asana provides only one long lived refresh token, so we don't need to replace it.
         if (newRefreshToken) {
             this.refresh_token = newRefreshToken;
         }
@@ -111,8 +101,6 @@ class Api extends OAuth2Requester {
         return super._put(options, stringify);
     }
 
-    // **************************   User details  **********************************
-
     async getUserDetails() {
         const options = {
             url: this.baseUrl + this.URLs.userInfo,
@@ -120,8 +108,6 @@ class Api extends OAuth2Requester {
 
         return this._get(options);
     }
-
-    // **************************   Projects   **********************************
 
     async createProject(body) {
         const options = {
@@ -169,8 +155,6 @@ class Api extends OAuth2Requester {
         return this._get(options);
     }
 
-    // **************************   Tags   **********************************
-
     async createTag(body) {
         const options = {
             url: this.baseUrl + this.URLs.tags,
@@ -213,8 +197,6 @@ class Api extends OAuth2Requester {
         };
         return this._get(options);
     }
-
-    // **************************   Tasks   **********************************
 
     async createTask(body) {
         const options = {
@@ -272,14 +254,12 @@ class Api extends OAuth2Requester {
             formData.append('parent', taskId);
 
             if (typeof resource === 'string') {
-                // Handle external URL attachment
                 const fileName = resource.split('/').pop();
                 formData.append('url', resource);
                 formData.append('name', fileName);
                 formData.append('connect_to_app', 'true');
                 formData.append('resource_subtype', 'external');
             } else if (Buffer.isBuffer(resource) || resource instanceof Uint8Array) {
-                // Handle file upload from buffer
                 const fileName = options.fileName || 'attachment';
                 formData.append('file', resource, {
                     filename: fileName,
@@ -334,8 +314,6 @@ class Api extends OAuth2Requester {
         return this._get(options);
     }
 
-    // **************************   Users   **********************************
-
     async createUser(body) {
         const options = {
             url: this.baseUrl + this.URLs.users,
@@ -378,8 +356,6 @@ class Api extends OAuth2Requester {
         };
         return this._get(options);
     }
-
-    // **************************   Workspaces   **********************************
 
     async listWorkspaces() {
         const options = {

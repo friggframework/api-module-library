@@ -56,7 +56,6 @@ class Api extends BasicAuthRequester {
         return headers;
     }
 
-    // **************************   Products   **********************************
     async listProducts() {
         const options = {
             url: this.baseUrl + this.URLs.products,
@@ -65,8 +64,6 @@ class Api extends BasicAuthRequester {
         return this._get(options);
     }
 
-    // **************************   Contracts  **********************************
-    // **************************    Orders    **********************************
     async getOrderById(orderId) {
         const options = {
             url: this.baseUrl + this.URLs.orderById(orderId),
@@ -74,10 +71,6 @@ class Api extends BasicAuthRequester {
 
         return this._get(options);
     }
-
-    // ************************* Contract Sales *********************************
-    // **************************    Claims    **********************************
-    // **************************   Vouchers   **********************************
 
     async createProduct(body) {
         const options = {
@@ -94,7 +87,6 @@ class Api extends BasicAuthRequester {
         return this._post(options);
     }
 
-    // Docs described endpoint as archive product instead of delete. Will have to make due.
     async archiveProduct(compId) {
         const options = {
             url: this.baseUrl + this.URLs.productById(compId),
@@ -144,8 +136,6 @@ class Api extends BasicAuthRequester {
         return this._post(options);
     }
 
-    // **************************   Contracts   **********************************
-
     async createContract(body) {
         const options = {
             url: this.baseUrl + this.URLs.contracts,
@@ -193,8 +183,6 @@ class Api extends BasicAuthRequester {
 
         return this._get(options);
     }
-
-    //* **************************   Orders   *************************** */
 
     async createOrder(body) {
         const options = {
@@ -254,7 +242,6 @@ class Api extends BasicAuthRequester {
             options.query.hapikey = this.api_key;
         }
 
-        // Using _request because it's a post request that returns an empty body
         return this._request(url, options);
     }
 
@@ -299,8 +286,6 @@ class Api extends BasicAuthRequester {
 
         return this._patch(options);
     }
-
-    // **************************   ContractSales / Custom Fields   **********************************
 
     // Same as below, but kept for legacy purposes. IE, don't break anything if we update module in projects
     async getContractSales(objType) {

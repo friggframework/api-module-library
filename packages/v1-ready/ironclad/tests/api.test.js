@@ -35,8 +35,6 @@ describe(`${config.label} API tests`, () => {
         });
     });
 
-    // **************************   User details  **********************************
-
     describe('Get user details', () => {
         it('Should call request userinfo to the proper URL', async () => {
             const mockResponse = require('./mocks/oauth/userinfo.json');

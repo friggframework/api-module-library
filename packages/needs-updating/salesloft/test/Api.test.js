@@ -45,7 +45,6 @@ describe('Salesloft API class', () => {
             };
             const response = await api.createPerson(person);
             expect(response.data).toHaveProperty('id');
-            //response.data.email_address.should.equal(`${Date.now()}@test.com`);
             expect(response.data.phone).toBe('999 999 9999');
             expect(response.data.first_name).toBe('Test9');
             expect(response.data.last_name).toBe('Person');

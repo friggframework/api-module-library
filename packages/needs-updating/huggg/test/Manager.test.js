@@ -2,29 +2,6 @@
  * @group interactive
  */
 
-// const chai = require('chai');
-
-// const { expect } = chai;
-// const should = chai.should();
-// const chaiAsPromised = require('chai-as-promised');
-// chai.use(require('chai-url'));
-
-// chai.use(chaiAsPromised);
-// const _ = require('lodash');
-
-// // const app = require('../../app');
-// // const auth = require('../../src/routers/auth');
-// // const user = require('../../src/routers/user');
-
-// // app.use(auth);
-// // app.use(user);
-
-// const Authenticator = require('../utils/Authenticator');
-// const UserManager = require('../../src/managers/UserManager');
-// const HugggManager = require('../Manager');
-
-// const loginCredentials = { username: 'test', password: 'test' };
-
 describe.skip('Huggg Manager', () => {
     let manager;
     beforeAll(async () => {

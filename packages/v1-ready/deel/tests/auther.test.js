@@ -1,5 +1,4 @@
 const {connectToDatabase, disconnectFromDatabase, createObjectId, Auther} = require('@friggframework/core');
-//require('dotenv').config();
 const {Definition} = require('../definition');
 const {Authenticator, testDefinitionRequiredAuthMethods} = require("@friggframework/test-environment");
 

@@ -27,8 +27,6 @@ const AuthFields = {
 
     // Using JSON Schema and react-jsonschema-form that includes uiSchema
     jsonSchema: {
-        // "title": "Authorization Credentials",
-        // "description": "A simple form example.",
         type: 'object',
         required: ['username', 'password', 'client_code'],
         properties: {

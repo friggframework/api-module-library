@@ -3,8 +3,6 @@ const { OAuth2Requester, get } = require('@friggframework/core');
 class Api extends OAuth2Requester {
     constructor(params) {
         super(params);
-        // The majority of the properties for OAuth are default loaded by OAuth2Requester.
-        // This includes the `client_id`, `client_secret`, `scopes`, and `redirect_uri`.
 
         this.URLs = {
             userInfo: '/oauth/userinfo',
@@ -58,8 +56,6 @@ class Api extends OAuth2Requester {
     }
 
     async getTokenFromCode(code) {
-        // The token request will fail if Bearer header is applied
-        // Therefore,  there happens to be an access_token, remove it
         delete this.access_token;
         return super.getTokenFromCode(code);
     }
@@ -330,7 +326,6 @@ class Api extends OAuth2Requester {
     }
 
     async getWorkflowParticipants(workflowId) {
-        // TODO: Handle pagination for this api call
         const options = {
             url: this.baseUrl + this.URLs.workflowParticipantsByID(workflowId),
         };

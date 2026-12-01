@@ -28,7 +28,6 @@ class coreApi extends ApiKeyRequester {
     async getToken() {
         const options = {
             url: this.URLs.token(),
-            // url: 'https://webhook.site/7ad1431a-9180-49e5-9ed5-b6008befd420',
             body: {
                 secret: this.apiKeySecret,
             },

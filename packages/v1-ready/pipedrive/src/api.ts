@@ -136,7 +136,6 @@ export class Api extends OAuth2Requester {
     this.baseUrl = `${this.companyDomain}/api`;
   }
 
-  // **************************   Deals   **********************************
   /**
    * List deals with v2 API support
    * @param params - Query parameters for filtering and pagination
@@ -175,7 +174,6 @@ export class Api extends OAuth2Requester {
     return this._post(options);
   }
 
-  // **************************   Activities   **********************************
   async listActivityFields(): Promise<PipedriveResponse> {
     const options: RequestOptions = {
       url: this.baseUrl + this.URLs.activityFields,
@@ -234,7 +232,6 @@ export class Api extends OAuth2Requester {
     return this._post(options);
   }
 
-  // **************************   Users   **********************************
   async getUser(): Promise<PipedriveUser> {
     const options: RequestOptions = {
       url: this.baseUrl + this.URLs.getUser,
@@ -257,7 +254,6 @@ export class Api extends OAuth2Requester {
     return this._get(options);
   }
 
-  // **************************   Persons   **********************************
   /**
    * List persons with v2 API support
    * @param params - Query parameters for filtering and pagination
@@ -331,7 +327,6 @@ export class Api extends OAuth2Requester {
     return this._get(options);
   }
 
-  // **************************   Notes   **********************************
   /**
    * Create a new note
    * @param params - Note data
@@ -356,7 +351,6 @@ export class Api extends OAuth2Requester {
     return this._post(options);
   }
 
-  // **************************   Organizations   **********************************
   /**
    * List organizations with v2 API support
    * @param params - Query parameters for filtering and pagination
@@ -393,7 +387,6 @@ export class Api extends OAuth2Requester {
     return this._get(options);
   }
 
-  // **************************   Webhooks   **********************************
   /**
    * List all webhooks for the company
    * @returns Response with array of webhook configurations
@@ -442,8 +435,6 @@ export class Api extends OAuth2Requester {
     };
     return this._delete(options);
   }
-
-  // **************************   Call Logs   **********************************
 
   /**
    * List all call logs
@@ -536,7 +527,6 @@ export class Api extends OAuth2Requester {
     return this._delete(options);
   }
 
-  // **************************   Leads   **********************************
   /**
    * List leads with optional filtering
    * @param params - Query parameters for filtering and pagination

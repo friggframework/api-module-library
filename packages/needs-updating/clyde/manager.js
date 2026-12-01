@@ -17,17 +17,13 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return Config.name;
     }
 
     static async getInstance(params) {
         const instance = new this(params);
-        // All async code here
 
-        // initializes the Api
         const apiParams = {
             delegate: instance,
         };
@@ -125,8 +121,6 @@ class Manager extends ModuleManager {
         });
 
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 user: this.userId,
                 clientKey,
@@ -151,8 +145,6 @@ class Manager extends ModuleManager {
             externalId: clientKey,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 credential: this.credential.id,
                 user: this.userId,
@@ -170,13 +162,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);

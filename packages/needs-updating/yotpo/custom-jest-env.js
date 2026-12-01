@@ -1,4 +1,3 @@
-// my-custom-environment
 const NodeEnvironment = require('jest-environment-node').TestEnvironment;
 
 class CustomEnvironment extends NodeEnvironment {
@@ -14,18 +13,13 @@ class CustomEnvironment extends NodeEnvironment {
             testErrors: 0,
             didAllTestsPass: true,
         };
-        // await someSetupTasks(this.testPath);
-        // this.global.someGlobalObject = createGlobalObject();
 
-        // Will trigger if docblock contains @my-custom-pragma my-pragma-value
         if (this.docblockPragmas['my-custom-pragma'] === 'my-pragma-value') {
-            // ...
         }
     }
 
     async teardown() {
         this.global.mockApiResults = null;
-        // await someTeardownTasks();
         await super.teardown();
     }
 
@@ -37,7 +31,6 @@ class CustomEnvironment extends NodeEnvironment {
         if (event.name === 'test_fn_failure') {
             this.global.mockApiResults.testErrors++;
             this.global.mockApiResults.didAllTestsPass = false;
-            // ...
         }
     }
 }

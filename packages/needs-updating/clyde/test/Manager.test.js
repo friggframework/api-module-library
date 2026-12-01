@@ -37,7 +37,6 @@ describe('should make Clyde requests through the Clyde Manager', async () => {
             manager.credential._id
         );
         const removeEntity = await manager.entityMO.delete(manager.entity._id);
-        // await disconnectFromDatabase();
     });
 
     it('should process Auth callback', async () => {

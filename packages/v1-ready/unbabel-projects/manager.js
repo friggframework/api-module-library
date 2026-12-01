@@ -37,7 +37,6 @@ class Manager extends ModuleManager {
         return instance;
     }
 
-    // Change to whatever your api uses to return identifying information
     async testAuth() {
         let validAuth = false;
         try {
@@ -62,7 +61,6 @@ class Manager extends ModuleManager {
         this.api.username = get(params, 'username', this.api.username);
         this.api.password = get(params, 'password', this.api.password);
         await this.api.getTokenFromUsernamePassword();
-        // get entity identifying information from the api. You'll need to format this.
         const entityDetails = await this.api.getTokenIdentity();
         await this.findOrCreateEntity(entityDetails);
         return {
@@ -73,7 +71,6 @@ class Manager extends ModuleManager {
     }
 
     async findOrCreateEntity(params) {
-        // TODO this should be a changed to your entity needs
         const identifier = get(params, 'identifier');
         const name = get(params, 'name');
 
@@ -82,8 +79,6 @@ class Manager extends ModuleManager {
             externalId: identifier,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 credential: this.credential.id,
                 userId: this.userId,
@@ -124,8 +119,6 @@ class Manager extends ModuleManager {
             updatedToken.refresh_token = this.refresh_token
         }
 
-        // search for a credential for this user and identifier
-        // skip if we already have a credential
         if (!this.credential) {
             const credentialSearch = await Credential.find({
                 identifier: userDetails.identifier
@@ -137,14 +130,12 @@ class Manager extends ModuleManager {
                 debug(`A credential already exists with this identifier: ${userDetails.identifier}`);
                 this.throwException(`A credential already exists with this identifier: ${userDetails.identifier}`);
             } else if (credentialSearch === 1) {
-                // found exactly one credential with this identifier
                 this.credential = credentialSearch[0];
             } else {
                 // found no credential with this identifier (match none for insert)
                 this.credential = {$exists: false};
             }
         }
-        // update credential or create if none was found
         this.credential = await Credential.findOneAndUpdate(
             {_id: this.credential},
             {$set: updatedToken},
@@ -153,10 +144,8 @@ class Manager extends ModuleManager {
     }
 
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await Entity.getByUserId(this.userId);
         if (entity.credential) {
             await Credential.delete(entity.credential);

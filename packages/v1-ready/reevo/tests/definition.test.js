@@ -29,13 +29,10 @@ describe('Reevo Definition', () => {
                 'user-1'
             );
 
-            // Same key → same id (idempotent linkage).
             expect(entity.identifiers.externalId).toBe(
                 credential.identifiers.externalId
             );
-            // Never the raw key.
             expect(entity.identifiers.externalId).not.toBe('secret-key');
-            // sha256 hex.
             expect(entity.identifiers.externalId).toMatch(/^[a-f0-9]{64}$/);
             expect(entity.identifiers.userId).toBe('user-1');
         });

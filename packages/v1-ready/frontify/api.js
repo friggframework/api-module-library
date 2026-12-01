@@ -1061,7 +1061,6 @@ class Api extends OAuth2Requester {
             .filter((e) => e && e.propertyId && e.value !== undefined && e.value !== null)
             .flatMap((e) => {
                 if (Array.isArray(e.value)) {
-                    // For multi-select, create separate entries for each value to remove
                     return e.value
                         .map((v) => normalizeValue(v))
                         .filter((v) => v !== null)
@@ -1108,7 +1107,6 @@ class Api extends OAuth2Requester {
               .filter((e) => e && e.propertyId && e.value !== undefined && e.value !== null && e.value !== '')
               .flatMap((e) => {
                   if (Array.isArray(e.value)) {
-                      // For multi-select, create separate entries for each selected value
                       return e.value
                           .map((v) => normalizeValue(v))
                           .filter((v) => v !== null)
@@ -1223,7 +1221,6 @@ class Api extends OAuth2Requester {
      * @returns {Promise<Object>} Paginated search results
      */
     async searchLibraryAssets(query) {
-        // Build the query parameters based on the AssetQueryInput structure
         const assetQueryParams = [];
         
         if (query.search) assetQueryParams.push(`search: "${query.search}"`);
@@ -1231,7 +1228,6 @@ class Api extends OAuth2Requester {
         if (query.externalId) assetQueryParams.push(`externalId: "${query.externalId}"`);
         if (query.sortBy) assetQueryParams.push(`sortBy: ${query.sortBy}`);
         
-        // Handle filter if provided
         if (query.filter) {
             const filterParams = [];
             if (query.filter.status) filterParams.push(`status: ${query.filter.status}`);
@@ -1243,7 +1239,6 @@ class Api extends OAuth2Requester {
             }
         }
         
-        // Handle inFolder if provided
         if (query.inFolder) {
             assetQueryParams.push(`inFolder: {id: "${query.inFolder.id}"}`);
         }
@@ -1311,7 +1306,6 @@ class Api extends OAuth2Requester {
      * @returns {Promise<Object>} Paginated search results
      */
     async searchWorkspaceAssets(query) {
-        // Build the query parameters based on the AssetQueryInput structure
         const assetQueryParams = [];
         
         if (query.search) assetQueryParams.push(`search: "${query.search}"`);
@@ -1319,7 +1313,6 @@ class Api extends OAuth2Requester {
         if (query.externalId) assetQueryParams.push(`externalId: "${query.externalId}"`);
         if (query.sortBy) assetQueryParams.push(`sortBy: ${query.sortBy}`);
         
-        // Handle filter if provided
         if (query.filter) {
             const filterParams = [];
             if (query.filter.status) filterParams.push(`status: ${query.filter.status}`);
@@ -1331,7 +1324,6 @@ class Api extends OAuth2Requester {
             }
         }
         
-        // Handle inFolder if provided
         if (query.inFolder) {
             assetQueryParams.push(`inFolder: {id: "${query.inFolder.id}"}`);
         }
@@ -1494,9 +1486,6 @@ class Api extends OAuth2Requester {
      * @returns {string} GraphQL query fragment for nested folders
      */
     _nestedFoldersQuery(depth = 0) {
-        // Frontify has a max query depth of 20
-        // Given the base query structure, we should limit folder nesting to 5 levels
-        // to stay well within the limit while accounting for other fields
         const maxDepth = 5;
         if (depth <= 0) return '';
         const safeDepth = Math.min(depth, maxDepth);

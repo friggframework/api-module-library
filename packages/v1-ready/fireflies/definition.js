@@ -9,13 +9,9 @@ const Definition = {
     moduleName: config.name,
     modelName: 'Fireflies',
     requiredAuthMethods: {
-        // API-key module: renders the interactive CLI / hosted auth form.
         getAuthorizationRequirements: (api) =>
             api.getAuthorizationRequirements(),
 
-        // Core's process-authorization-callback calls setAuthParams(api, params)
-        // for every non-oauth2 module. Without it, the real callback throws
-        // `TypeError: setAuthParams is not a function`. Set the key onto the api.
         setAuthParams: async (api, params) => {
             const key =
                 get(params, 'api_key', null) ||

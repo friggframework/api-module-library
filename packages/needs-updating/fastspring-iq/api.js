@@ -15,12 +15,11 @@ class Api extends OAuth2Requester {
         this.delegate = get(params, 'delegate', null);
         this.scope = 'full_access';
 
-        // Endpoints appended to baseUrl
         this.URLs = {
             auth: {
-                signin: '/auth/signin', // sign in
+                signin: '/auth/signin',
                 me: '/auth/me', // exchange access token for API key
-                rotateKey: '/auth/rotatekey', // rotate API key
+                rotateKey: '/auth/rotatekey',
             },
             oauth: {
                 authorizePage: '/oauth/index.html', // OAuth landing page for Authorization
@@ -46,11 +45,10 @@ class Api extends OAuth2Requester {
                 `/published-quotes/${publishedQuoteId}/breakdown`,
         };
 
-        // Webhook topics for events in SalesRight -- added to POST body for creating a webhook
         this.webhookTopics = {
             createdQuote: 'quotes/create',
             updatedQuote: 'quotes/update',
-            createdActivity: 'activities/create', // when a new Activity for a Quote is created
+            createdActivity: 'activities/create',
         };
     }
 
@@ -67,7 +65,6 @@ class Api extends OAuth2Requester {
         return headers;
     }
 
-    // REGULAR USER AUTH REQUESTS
     async signInUser(params) {
         const email = get(params, 'email');
         const password = get(params, 'password');
@@ -91,8 +88,6 @@ class Api extends OAuth2Requester {
         this.apiKey = apiKey;
         return this.apiKey;
     }
-
-    // OAUTH RELATED REQUESTS
 
     /**
      * This function leverages the OAuth /authorize endpoint to generate a code for use in
@@ -153,7 +148,6 @@ class Api extends OAuth2Requester {
         }
     }
 
-    // OAuth Access Toekn Creation default
     async getTokenFromCode(code) {
         const params = new URLSearchParams();
         params.append('grant_type', 'authorization_code');
@@ -181,7 +175,6 @@ class Api extends OAuth2Requester {
         }
     }
 
-    // OAuth Access Token Refresh default
     async refreshAccessToken() {
         const params = new URLSearchParams();
         params.append('grant_type', 'refresh_token');
@@ -208,8 +201,6 @@ class Api extends OAuth2Requester {
         }
     }
 
-    // check the response of a fetch() before returning the data in JSON form.
-    // may throw an exception if the response.status corresponds to an error
     async _checkResponse(response, url, retryCount = 3, callback) {
         if (response.status === 400)
             this.throwException(
@@ -269,7 +260,6 @@ class Api extends OAuth2Requester {
         return res;
     }
 
-    // base calls
     // GET for all calls - Headers can include an API key or access token, usually API key
     async _get(url, params, retryCount = 3) {
         const esc = encodeURIComponent;
@@ -327,7 +317,6 @@ class Api extends OAuth2Requester {
         );
     }
 
-    // POST for all calls
     async _post(url, body, retryCount = 3) {
         const newUrl = this.baseUrl + url;
 
@@ -391,7 +380,6 @@ class Api extends OAuth2Requester {
         );
     }
 
-    // DELETE for deleting webhooks
     async _delete(url, retryCount = 3) {
         const newUrl = this.baseUrl + url;
 
@@ -411,13 +399,10 @@ class Api extends OAuth2Requester {
         );
     }
 
-    // Return array of quote objects
     async listQuotes() {
         const res = await this._get(this.URLs.quotes);
         return res;
     }
-
-    // Return array of contact objects, optionally filtered by companyId
 
     async listContacts(filter) {
         const companyId = get(filter, 'companyId', null);
@@ -429,7 +414,6 @@ class Api extends OAuth2Requester {
         return res;
     }
 
-    // Creates and returns a Contact from the provided data
     async createContact(data) {
         const firstName = get(data, 'firstName');
         const lastName = get(data, 'lastName');
@@ -453,7 +437,6 @@ class Api extends OAuth2Requester {
         return res;
     }
 
-    // Updates and returns a Contact with the provided data
     async updateContact(data) {
         const firstName = get(data, 'firstName');
         const lastName = get(data, 'lastName');
@@ -478,13 +461,11 @@ class Api extends OAuth2Requester {
         return res;
     }
 
-    // Return array of company objects
     async listCompanies() {
         const res = await this._get(this.URLs.companies);
         return res;
     }
 
-    // Creates and returns a Company from the provided data
     async createCompany(data) {
         const name = get(data, 'name');
         const website = get(data, 'website', null);
@@ -503,7 +484,6 @@ class Api extends OAuth2Requester {
         return res;
     }
 
-    // Updates and returns a Company with the provided data
     async updateCompany(data) {
         const name = get(data, 'name');
         const website = get(data, 'website', null);
@@ -525,19 +505,16 @@ class Api extends OAuth2Requester {
         return res;
     }
 
-    // Return array of activity objects
     async listActivities() {
         const res = await this._get(this.URLs.activities);
         return res;
     }
 
-    // Create webhook for a given body. The body will include the topic, which determines when the webhook fires
     async createWebhook(body) {
         const res = await this._post(this.URLs.webhooks, body);
         return res;
     }
 
-    // Create a webhook that will fire whenever a quote is created. Url = webhook url
     async createdQuoteWebhook(webhookUrl) {
         const body = {
             url: webhookUrl,
@@ -548,7 +525,6 @@ class Api extends OAuth2Requester {
         return this.createWebhook(body);
     }
 
-    // Create a webhook that will fire whenever a quote is updated. Url = webhook url
     async updatedQuoteWebhook(webhookUrl) {
         const body = {
             url: webhookUrl,
@@ -558,7 +534,6 @@ class Api extends OAuth2Requester {
         return this.createWebhook(body);
     }
 
-    // Create a webhook that will fire whenever an activity is created. Url = webhook url
     async quoteActivityWebhook(webhookUrl) {
         const body = {
             url: webhookUrl,
@@ -568,20 +543,12 @@ class Api extends OAuth2Requester {
         return this.createWebhook(body);
     }
 
-    /* Not in Zapier app - return an array of activities for a given quote ID
-    async getActivitiesForQuote(quoteId) {
-        return this._get(this.URLs.getActivitiesForQuote(quoteId));
-    }
-    */
-
-    // Delete/unsubscribe from a given webhook id. Returns a 204 status on success/no JSON
     async deleteWebhook(webhookId) {
         const endpoint = `${this.URLs.webhooks}/${webhookId}`;
         const res = await this._delete(endpoint);
         return res;
     }
 
-    // Search for a quote by one of the words in its title. Currently not working in API/postman, returns 404 when it shouldn't
     async findQuote(query) {
         const res = await this._get(this.URLs.findQuote, query);
         return res;
@@ -615,13 +582,11 @@ class Api extends OAuth2Requester {
         return res;
     }
 
-    // Create a new quote with a body that includes the new quotes key/values
     async createQuote(body) {
         const res = await this._post(this.URLs.quotes, body);
         return res;
     }
 
-    // Updates an existing quote via PATCH with a body that includes the quote's key/values to update
     async updateQuote(quoteId, body) {
         const endpoint = `${this.URLs.quotes}/${quoteId}`;
         const res = await this._patch(endpoint, body);

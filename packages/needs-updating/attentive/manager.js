@@ -90,7 +90,6 @@ class Manager extends ModuleManager {
                     user: this.userId,
                     access_token: this.api.access_token,
                     id_token: this.api.id_token,
-                    // expires_in: this.api.accessExpiresIn,
                     auth_is_valid: true,
                 };
 
@@ -115,13 +114,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await this.entityMO.getByUserId(this.userId);
         if (entity.credential) {
             await this.credentialMO.delete(entity.credential);

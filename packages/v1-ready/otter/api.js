@@ -33,7 +33,6 @@ class Api extends ApiKeyRequester {
         const token = raw ? String(raw).replace(/^Bearer\s+/i, '').trim() : null;
 
         this.api_token = token;
-        // ApiKeyRequester.addAuthHeaders() sets headers[api_key_name] = api_key.
         this.api_key_name = 'Authorization';
         this.api_key = token ? `Bearer ${token}` : null;
 
@@ -75,21 +74,15 @@ class Api extends ApiKeyRequester {
         };
     }
 
-    // ---- Workspace ----------------------------------------------------------
-
     /** Get the workspace for the authenticated user (id, name, owner, type…). */
     async getWorkspace() {
         return this._get({ url: this.baseUrl + this.URLs.workspace });
     }
 
-    // ---- Channels -----------------------------------------------------------
-
     /** List channels for the authenticated user (alphabetical by name). */
     async listChannels(query = {}) {
         return this._get({ url: this.baseUrl + this.URLs.channels, query });
     }
-
-    // ---- Conversations ------------------------------------------------------
 
     /**
      * List conversations for the authenticated user. Reverse chronological
@@ -128,8 +121,6 @@ class Api extends ApiKeyRequester {
     async getConversationTranscript(conversationId) {
         return this.getConversation(conversationId, { include: 'transcript' });
     }
-
-    // ---- Auth check ---------------------------------------------------------
 
     /**
      * Lightweight authenticated request used to validate the API key.

@@ -16,17 +16,13 @@ class Manager extends ModuleManager {
         this.redirect_uri = get(params, 'redirect_uri', `${process.env.REDIRECT_URI}/microsoft-teams`)
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return config.name;
     }
 
     static async getInstance(params) {
         const instance = new this(params);
-        // All async code here
 
-        // initializes the Api
         let teamsParams = {
             client_id: process.env.TEAMS_CLIENT_ID,
             client_secret: process.env.TEAMS_CLIENT_SECRET,
@@ -111,14 +107,11 @@ class Manager extends ModuleManager {
         const externalId = get(params, 'externalId');
         const name = get(params, 'name');
 
-        // TODO-new... this doesn't allow for multiple entities for a specific User.
         const search = await Entity.find({
             user: this.userId,
             externalId,
         });
         if (search.length === 0) {
-            // validate choices!!!
-            // create entity
             const createObj = {
                 credential: this.credential.id,
                 user: this.userId,
@@ -150,8 +143,6 @@ class Manager extends ModuleManager {
         }
     }
 
-    //------------------------------------------------------------
-
     async receiveNotification(notifier, delegateString, object = null) {
         if (
             notifier instanceof Api ||
@@ -181,12 +172,9 @@ class Manager extends ModuleManager {
         }
     }
 
-    // TODO-new (globally) normalize "deauthorization"
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await Entity.findByUserId(this.userId);
         if (entity.credential) {
             await Credential.delete(entity.credential);

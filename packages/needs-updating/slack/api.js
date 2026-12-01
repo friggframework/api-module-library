@@ -9,8 +9,6 @@ class Api extends OAuth2Requester {
         this.baseUrl = 'https://slack.com/api';
         this.client_id = process.env.SLACK_CLIENT_ID;
         this.client_secret = process.env.SLACK_CLIENT_SECRET;
-        // this.client_id = get(params, 'client_id');
-        // this.client_secret = get(params, 'client_secret');
         this.scope = process.env.SLACK_SCOPE;
         this.user_scope = process.env.SLACK_USER_SCOPE || '';
         this.redirect_uri = get(
@@ -21,13 +19,11 @@ class Api extends OAuth2Requester {
         this.access_token = get(params, 'access_token', null);
 
         this.URLs = {
-            // Auth
             authorize: 'https://slack.com/oauth/v2/authorize',
             access_token: '/oauth.v2.access',
             authTest: '/auth.test',
             listTeams: '/auth.teams.list',
 
-            // Channels or Conversations
             getChannel: '/conversations.info',
             listChannels: '/conversations.list',
             createChannel: '/conversations.create',
@@ -39,7 +35,6 @@ class Api extends OAuth2Requester {
             getChannelHistory: '/conversations.history',
             getChannelMembers: '/conversations.members',
 
-            // Chats
             getMessagePermalink: '/chat.getPermalink',
             postMessage: '/chat.postMessage',
             postEphemeral: '/chat.postEphemeral',
@@ -47,28 +42,25 @@ class Api extends OAuth2Requester {
             deleteMessage: '/chat.delete',
             postUnfurl: '/chat.unfurl',
 
-            // Files
-            getFile: '/files.info', // Gets information about a file.
-            listFiles: '/files.list', // List for a team, in a channel, or from a user with applied filters.
-            uploadFile: '/files.upload', // Uploads a file
-            deleteFile: '/files.delete', // Deletes a file.
-            getFileUploadURLExternal: '/files.completeUploadExternal', // Gets a URL for an edge external upload
-            completeFileUploadExternal: '/files.getUploadURLExternal', // Finishes an upload started with getUploadURLExternal
-            getRemoteFile: '/files.remote.info', // Gets information about a remote file
-            listRemoteFiles: '/files.remote.list', // Lists remote files
-            addRemoteFile: '/files.remote.add', // Adds a remote file
-            updateRemoteFile: '/files.remote.update', // Updates a remote file
-            removeRemoteFile: '/files.remote.remove', // Removes a remote file
-            shareRemoteFile: '/files.remote.share', // Shares a remote file
-            revokeFilePublicURL: '/files.revokePublicURL', // Revokes public/external sharing access for a file
-            sharedFilePublicURL: '/files.sharedPublicURL', // Enables a file for public/external sharing.
+            getFile: '/files.info',
+            listFiles: '/files.list',
+            uploadFile: '/files.upload',
+            deleteFile: '/files.delete',
+            getFileUploadURLExternal: '/files.completeUploadExternal',
+            completeFileUploadExternal: '/files.getUploadURLExternal',
+            getRemoteFile: '/files.remote.info',
+            listRemoteFiles: '/files.remote.list',
+            addRemoteFile: '/files.remote.add',
+            updateRemoteFile: '/files.remote.update',
+            removeRemoteFile: '/files.remote.remove',
+            shareRemoteFile: '/files.remote.share',
+            revokeFilePublicURL: '/files.revokePublicURL',
+            sharedFilePublicURL: '/files.sharedPublicURL',
 
-            // Users
             lookupUserByEmail: '/users.lookupByEmail',
             getUserProfileById: '/users.profile.get',
             getUserById: '/users.info',
 
-            // Views
             openView: '/views.open',
             publishView: '/views.publish',
             updateView: '/views.update',
@@ -119,7 +111,6 @@ class Api extends OAuth2Requester {
         const {ok, error} = parsedResponse;
         console.log(parsedResponse);
 
-        // If the status is retriable and there are back off requests left, retry the request
         if ((status === 429 || status >= 500) && i < this.backOff.length) {
             const delay = this.backOff[i] * 1000;
             await new Promise((resolve) => setTimeout(resolve, delay));
@@ -135,11 +126,10 @@ class Api extends OAuth2Requester {
             } else {
                 this.refreshCount++;
                 await this.refreshAuth();
-                return this._request(url, options, i + 1); // Retries
+                return this._request(url, options, i + 1);
             }
         }
 
-        // If the error wasn't retried, throw.
         if (!ok) {
             throw await FetchError.create({
                 resource: encodedUrl,
@@ -559,10 +549,6 @@ class Api extends OAuth2Requester {
         return response;
     }
 
-    // unfurl_links: boolean, optional
-
-    // Args:
-    // Need args from Slack
     async openView(body) {
         const options = {
             url: this.baseUrl + this.URLs.openView,
@@ -575,7 +561,6 @@ class Api extends OAuth2Requester {
         return response;
     }
 
-    // Need args from Slack
     async updateView(body) {
         const options = {
             url: this.baseUrl + this.URLs.updateView,
@@ -588,7 +573,6 @@ class Api extends OAuth2Requester {
         return response;
     }
 
-    // Need args from Slack
     async pushView(body) {
         const options = {
             url: this.baseUrl + this.URLs.pushView,
@@ -601,7 +585,6 @@ class Api extends OAuth2Requester {
         return response;
     }
 
-    // Need args from Slack
     async publishView(body) {
         const options = {
             url: this.baseUrl + this.URLs.publishView,

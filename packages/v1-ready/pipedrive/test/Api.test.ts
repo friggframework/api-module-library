@@ -1,7 +1,6 @@
 import { describe, it, beforeAll, afterAll, expect } from 'vitest';
 import { Api } from '../src/api';
 
-// Type for the mockApi utility - adjust path as needed
 // @ts-ignore - mockApi may not have TypeScript types
 const { mockApi } = require('../../../../test/utils/mockApi');
 

@@ -4,8 +4,6 @@ const {get} = require('@friggframework/assertions');
 class Api extends OAuth2Requester {
     constructor(params) {
         super(params);
-        // The majority of the properties for OAuth are default loaded by OAuth2Requester.
-        // This includes the `client_id`, `client_secret`, `scopes`, and `redirect_uri`.
         this.baseUrl = 'https://api.helpscout.net';
 
         this.URLs = {
@@ -29,7 +27,6 @@ class Api extends OAuth2Requester {
         return this.authorizationUri;
     }
 
-    // **************************   User (me)   **********************************
     async getUserDetails() {
         const options = {
             url: this.baseUrl + this.URLs.me,
@@ -43,7 +40,6 @@ class Api extends OAuth2Requester {
         return {identifier: user.id, name: user.firstName + ' ' + user.lastName};
     }
 
-    // **************************   Customers   **********************************
     async listCustomers() {
         const options = {
             url: this.baseUrl + this.URLs.customers,
@@ -73,8 +69,6 @@ class Api extends OAuth2Requester {
         return this._delete(options);
     }
 
-    // **************************   Conversations   **********************************
-
     async listConversations() {
         const options = {
             url: this.baseUrl + this.URLs.conversations,
@@ -82,8 +76,6 @@ class Api extends OAuth2Requester {
 
         return this._get(options);
     }
-
-    // **************************   Mailboxes   **********************************
 
     async listMailboxes() {
         const options = {

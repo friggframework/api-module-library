@@ -94,14 +94,12 @@ describe('Fireflies Api', () => {
             });
 
             const body = JSON.parse(captured.options.body);
-            // deprecated scalar args must be gone from the query text
             expect(body.query).not.toContain('organizer_email:');
             expect(body.query).not.toContain('participant_email:');
             expect(body.query).toContain('organizers: $organizers');
             expect(body.query).toContain('participants: $participants');
             expect(body.query).toContain('$organizers: [String]');
             expect(body.query).toContain('$participants: [String]');
-            // a single email is wrapped in an array on the wire
             expect(body.variables).toEqual({
                 organizers: ['host@example.com'],
                 participants: ['guest@example.com'],

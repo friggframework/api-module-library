@@ -35,7 +35,6 @@ const definition: FriggModuleAuthDefinition = {
       api: FriggScaleTestAPI,
       params: { data: { apiKey?: string; access_token?: string } }
     ) => {
-      // For scale test API, use API key authentication
       const apiKey = params.data?.apiKey || params.data?.access_token;
       return { access_token: apiKey };
     },

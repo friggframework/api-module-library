@@ -45,7 +45,6 @@ describe(`${config.label} API Tests`, () => {
             expect(channels).toBeDefined();
         });
 
-        // skip private channel creation due to private channel number limits
         it.skip('Create private channel', async () => {
             const conversationMember = {
                 '@odata.type': '#microsoft.graph.aadUserConversationMember',
@@ -105,7 +104,6 @@ describe(`${config.label} API Tests`, () => {
         it('Should list users in channel', async () => {
             const response = await api.listChannelMembers(createChannelResponse.id);
             expect(response).toBeDefined();
-            //expect(response.value).toContainEqual(expect.objectContaining({userId: mwebberUserId}))
         });
 
         it('Should delete the channel', async () => {
@@ -131,7 +129,6 @@ describe(`${config.label} API Tests`, () => {
             expect(response.value.length).toBeGreaterThan(10);
         })
         it('Should filter for specific app', async () => {
-            // can't figure out why the filter isn't working but this is not needed at this time
             const response = await api.getAppCatalog({
                 $filter: `externalId eq '${appExternalId}'`
             });

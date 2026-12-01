@@ -283,7 +283,6 @@ describe(`Should fully test the ${Config.label} Manager`, () => {
             let manager;
 
             beforeEach(async () => {
-                // Silent error log when doing Auth request
                 jest.spyOn(console, 'error').mockImplementation(() => {
                 });
 

@@ -2,7 +2,6 @@ const {Credential: Parent} = require('@friggframework/core');
 const mongoose = require('mongoose');
 
 const schema = new mongoose.Schema({
-    // Clyde Access Details
     clientKey: {
         type: String,
         trim: true,

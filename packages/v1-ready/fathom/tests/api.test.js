@@ -1,7 +1,5 @@
 const { Api } = require('../api');
 
-// Fully offline: we stub the low-level HTTP methods (_get/_post) and assert on
-// the request options the API methods construct. No network is touched.
 function makeApi(overrides = {}) {
     const api = new Api({ api_key: 'test-key', ...overrides });
     api._captured = [];

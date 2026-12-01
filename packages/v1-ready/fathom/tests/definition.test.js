@@ -130,11 +130,8 @@ describe('Fathom Definition', () => {
                 )
             ).identifiers.externalId;
 
-        // Same key -> same id (stable).
         expect(await idFor('cust-A-key')).toBe(await idFor('cust-A-key'));
-        // Two different customers -> different ids (no collision).
         expect(await idFor('cust-A-key')).not.toBe(await idFor('cust-B-key'));
-        // Entity and credential agree for one account.
         expect(await idFor('cust-A-key')).toBe(await credIdFor('cust-A-key'));
     });
 

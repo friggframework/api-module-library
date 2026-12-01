@@ -30,15 +30,11 @@ describe.skip('Personio API', () => {
                 last_name: faker.name.lastName(),
             });
             expect(employee.data).toHaveProperty('id');
-            // TODO - test for new token in response
-            // employee.should.have.property('email', 'jonathandoe@example.com');
         });
 
         it('retrieve a employee', async () => {
-            // Should carry the token from the previous request
             const res = await testedApi.retrieveEmployee(employeeId);
             const data = res.data.attributes;
-            // Should it be data[arg1]?
             const retrievedEmployee = testedApi.assignAttributes(data);
 
             expect(retrievedEmployee).toHaveProperty('id', 4481308);
@@ -67,10 +63,6 @@ describe.skip('Personio API', () => {
         it('lists employee custom attributes', async () => {
             const res = await testedApi.listEmployeeCustomAttributes();
             let attributes = [];
-            // for (let i = 0; i < res.data.length; i++) {
-            //     attributes.push(testedApi.assignAttributes(res.data[i]));
-            // }
-            // attributes[0].should.have.property('id');
             expect(res).toHaveProperty('success', true);
         });
     });
@@ -90,7 +82,6 @@ describe.skip('Personio API', () => {
             const date = faker.date.past();
             const modifiedDate = moment(date).format('YYYY-MM-DD');
 
-            // TODO - add a method to pad the times so its always 'HH:MM'
             const attendance = await testedApi.createAttendance({
                 employee: 4106894,
                 date: modifiedDate,
@@ -123,10 +114,8 @@ describe.skip('Personio API', () => {
             expect(res).toHaveProperty('success', true);
         });
 
-        // TODO
         it('delete an attendance', async () => {
             const res = await testedApi.deleteAttendance(attendanceId);
-            // res.should.have.property('status', 200);
         });
 
         it('list attendances', async () => {
@@ -166,7 +155,6 @@ describe.skip('Personio API', () => {
             expect(absence.data).toHaveProperty('id');
         });
 
-        // TODO - response is mangled - parse out objects individually
         it('retrieve an absence', async () => {
             const res = await testedApi.retrieveAbsence(absenceId);
             const data = res.data.attributes;
@@ -190,7 +178,6 @@ describe.skip('Personio API', () => {
 
         it('delete an absence', async () => {
             const res = await testedApi.deleteAbsence(absenceId);
-            // res.should.have.property('status', 200);
         });
 
         it('list absences', async () => {

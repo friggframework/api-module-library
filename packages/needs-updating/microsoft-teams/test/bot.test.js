@@ -43,7 +43,6 @@ describe(`${config.label} API Tests`, () => {
             };
             api.conversationReferences[ref.user.email] = ref;
             const resp = await api.sendProactive(ref.user.email, 'proactive message');
-            // resp is undefined for now, even when message is sent
         });
     });
 });

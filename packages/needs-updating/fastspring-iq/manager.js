@@ -3,7 +3,6 @@ const {Credential} = require('./models/credential');
 const {Entity} = require('./models/entity');
 const {Api} = require('./api');
 
-// name used as the entity type
 const MANAGER_NAME = 'fastspring-iq';
 
 class Manager extends ModuleManager {
@@ -14,8 +13,6 @@ class Manager extends ModuleManager {
         super(params);
     }
 
-    //------------------------------------------------------------
-    // Required methods
     static getName() {
         return MANAGER_NAME;
     }
@@ -71,17 +68,13 @@ class Manager extends ModuleManager {
         };
     }
 
-    //------------------------------------------------------------
-
     checkUserAuthorized() {
         return this.api.isAuthenticated();
     }
 
     async deauthorize() {
-        // wipe api connection
         this.api = new Api();
 
-        // delete credentials from the database
         const entity = await Entity.findByUserId(this.userId);
         if (entity.credential) {
             await Credential.delete(entity.credential);
@@ -103,7 +96,6 @@ class Manager extends ModuleManager {
 
     async receiveNotification(notifier, delegateString, object = null) {
         try {
-            // throw new Error("Whats the stack trace here?");
             if (notifier instanceof Api) {
                 if (delegateString === this.api.DLGT_TOKEN_UPDATE) {
                     console.log(`should update the token: ${object}`);
@@ -113,7 +105,6 @@ class Manager extends ModuleManager {
                         accessTokenExpire: this.api.accessTokenExpire,
                     };
 
-                    // We shouldn't ever get to this point vv but just in case
                     if (!this.entity) {
                         this.throwException(
                             'No entity found on the Manager during Token Update... something is wrong'
@@ -122,9 +113,7 @@ class Manager extends ModuleManager {
                     const {credentials} = this.entity;
                     const credentialObject = {};
 
-                    // First check to see if there are any credentials stored on the Entity
                     if (!credentials) {
-                        // If no credentials stored, then we create our first one and push it to the array
                         credentialObject.credential = await Credential.create(
                             updatedToken
                         );
@@ -134,11 +123,9 @@ class Manager extends ModuleManager {
                             {$push: {credentials: credentialObject}}
                         );
                     } else {
-                        // If there ARE some credentials stored, then we need to figure out the one we have is the same type
                         const existingCred = credentials.find(
                             (credential) => credential.type === this.type
                         );
-                        // If there are any existingCredentials of the same type, then we update that credential and call it a day
                         if (existingCred) {
                             this.credential = await Credential.findOneAndUpdate(
                                 {_id: existingCred.credential},
@@ -146,7 +133,6 @@ class Manager extends ModuleManager {
                                 {useFindAndModify: true, new: true}
                             );
                         } else {
-                            // If there are no existing credentials by that type, create and add to the array
                             credentialObject.credential =
                                 await Credential.create(updatedToken);
                             credentialObject.type = this.type;

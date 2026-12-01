@@ -2,7 +2,6 @@ const { Api } = require('../api');
 
 function makeApi(params = { access_key: 'ak-123', access_key_secret: 'sk-123' }) {
     const api = new Api(params);
-    // Capture requests instead of hitting the network.
     api.sent = [];
     const record = (method) => async (options) => {
         api.sent.push({ method, ...options });

@@ -61,11 +61,9 @@ describe('Gorgias API Requests', async () => {
         });
 
         it('should create a ticket', async () => {
-            // Hope the before works
         });
 
         it('should delete a ticket', async () => {
-            // Hope the after works
         });
 
         it('should get a ticket by ID', async () => {
@@ -120,11 +118,9 @@ describe('Gorgias API Requests', async () => {
         });
 
         it('should create a customer', async () => {
-            // Hope the before works
         });
 
         it('should delete a customer', async () => {
-            // Hope the after works
         });
 
         it('should get a customer by ID', async () => {
@@ -178,11 +174,9 @@ describe('Gorgias API Requests', async () => {
         });
 
         it('should create a integration', async () => {
-            // Hope the before works
         });
 
         it('should delete a integration', async () => {
-            // Hope the after works
         });
 
         it('should get a integration by ID', async () => {
@@ -481,11 +475,9 @@ describe('Gorgias API Requests', async () => {
         });
 
         it('should create a widget', async () => {
-            // Hope the before works
         });
 
         it('should delete a widget', async () => {
-            // Hope the after works
         });
 
         it('should get a widget by ID', async () => {

@@ -4,6 +4,13 @@ const DAILY_PROBE_INTERVAL_MS = 3_600_000;
 const SEARCH_WINDOW_MS = 1_000;
 
 class Api extends OAuth2Requester {
+    // HubSpot access tokens live 1800 s, and a refresh returns the same
+    // refresh token. Refresh 5 minutes before expiry, so HubSpot does not see
+    // the expired token (401 EXPIRED_AUTHENTICATION). Needs core
+    // >= the release with OAuth2Requester refreshBeforeExpiryMs; older cores
+    // ignore it.
+    static refreshBeforeExpiryMs = 5 * 60_000;
+
     static rateLimit = {
         scope: 'entity',
         windows: [{ name: 'burst', limit: 110, perMs: 10_000 }],

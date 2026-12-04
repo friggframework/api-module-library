@@ -13,7 +13,7 @@ class Api extends ApiKeyRequester {
         return headers;
     }
 
-    send({ method, path, body }) {
+    #send({ method, path, body }) {
         const headers = { 'ArtifactKit-Version': ARTIFACTKIT_API_VERSION };
         if (body !== undefined) headers['Content-Type'] = 'application/json';
         return this._request(ARTIFACTKIT_API_ORIGIN + path, {
@@ -25,28 +25,28 @@ class Api extends ApiKeyRequester {
     }
 
     listArtifacts() {
-        return this.send({ method: 'GET', path: '/api/artifacts' });
+        return this.#send({ method: 'GET', path: '/api/artifacts' });
     }
     publishArtifact(body) {
-        return this.send({ method: 'POST', path: '/api/artifacts', body });
+        return this.#send({ method: 'POST', path: '/api/artifacts', body });
     }
     getArtifact(id) {
-        return this.send({ method: 'GET', path: artifactPath(id) });
+        return this.#send({ method: 'GET', path: artifactPath(id) });
     }
     updateArtifact(id, body) {
-        return this.send({ method: 'PATCH', path: artifactPath(id), body });
+        return this.#send({ method: 'PATCH', path: artifactPath(id), body });
     }
     deleteArtifact(id) {
-        return this.send({ method: 'DELETE', path: artifactPath(id) });
+        return this.#send({ method: 'DELETE', path: artifactPath(id) });
     }
     shareArtifact(id) {
-        return this.send({ method: 'POST', path: artifactPath(id) + '/share' });
+        return this.#send({ method: 'POST', path: artifactPath(id) + '/share' });
     }
     revokeShare(id) {
-        return this.send({ method: 'DELETE', path: artifactPath(id) + '/share' });
+        return this.#send({ method: 'DELETE', path: artifactPath(id) + '/share' });
     }
     leads(artifactId = this.artifact_id) {
-        return createLeadClient({ artifactId, request: this.send.bind(this) });
+        return createLeadClient({ artifactId, request: this.#send.bind(this) });
     }
 }
 

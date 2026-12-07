@@ -1,9 +1,11 @@
 const {
     FetchError,
     RateLimitError,
+    RateLimitPacer,
     runWithInvocationDeadline,
+    setRateLimitPacer,
 } = require('@friggframework/core');
-const { Api } = require('../api');
+const { Api, hubspotRateLimitHeaders } = require('../api');
 
 const ONE_HOUR_MS = 3_600_000;
 
@@ -66,17 +68,26 @@ describe('HubSpot rate limits', () => {
 
     beforeEach(() => {
         delays = [];
+        // A sleep moves the clock on, so a pacing block ends as it would.
+        let clockMs = Date.now();
+        jest.spyOn(Date, 'now').mockImplementation(() => clockMs);
         const realSetTimeout = global.setTimeout;
         jest.spyOn(global, 'setTimeout').mockImplementation(
             (fn, delay, ...args) => {
                 delays.push(delay);
+                clockMs += Number(delay) || 0;
                 return realSetTimeout(fn, 0, ...args);
             }
         );
         jest.spyOn(Math, 'random').mockReturnValue(0);
+        setRateLimitPacer(new RateLimitPacer({ random: () => 0 }));
     });
 
-    afterEach(() => jest.restoreAllMocks());
+    afterEach(() => {
+        jest.restoreAllMocks();
+        setRateLimitPacer(undefined);
+        delete process.env.FRIGG_RATE_LIMIT_MAX_PACING_WAIT_MS;
+    });
 
     const makeApi = (fetch, ApiClass = Api) =>
         new ApiClass({
@@ -98,7 +109,9 @@ describe('HubSpot rate limits', () => {
             const result = await makeApi(fetch).listCompanies();
 
             expect(result).toEqual({ results: [] });
-            expect(delays).toEqual([2_000]);
+            // Retry-After for this call, then the rest of the interval: the
+            // headers said 0 calls remain in the 10 s window.
+            expect(delays).toEqual([2_000, 8_000]);
             expect(fetch).toHaveBeenCalledTimes(2);
         });
 
@@ -160,6 +173,16 @@ describe('HubSpot rate limits', () => {
             expect(result).toEqual({ results: [] });
             expect(delays).toEqual([1_000]);
             expect(fetch).toHaveBeenCalledTimes(2);
+        });
+
+        it('blocks the portal for the 1 second search window, not the burst window', async () => {
+            const fetch = throttledFetch([limited(searchLimitBody), ok, ok]);
+
+            await makeApi(fetch).searchCompanies({});
+            await makeApi(fetch).listCompanies();
+
+            expect(delays).toEqual([1_000]);
+            expect(fetch).toHaveBeenCalledTimes(3);
         });
     });
 
@@ -241,11 +264,109 @@ describe('HubSpot rate limits', () => {
         });
     });
 
+    describe('the X-HubSpot-RateLimit headers', () => {
+        const NOW = 1_000_000;
+
+        it('reads the calls left in the interval', () => {
+            expect(
+                hubspotRateLimitHeaders(new Map(Object.entries(burstHeaders)))
+            ).toEqual({ remaining: 0, waitMs: 10_000 });
+        });
+
+        it('reads a plain object in any case', () => {
+            expect(
+                hubspotRateLimitHeaders(
+                    {
+                        'x-hubspot-ratelimit-remaining': '37',
+                        'x-hubspot-ratelimit-interval-milliseconds': '10000',
+                    },
+                    { now: NOW }
+                )
+            ).toMatchObject({ remaining: 37, waitMs: 10_000 });
+        });
+
+        it.each([
+            ['no headers', {}],
+            ['no interval', { 'X-HubSpot-RateLimit-Remaining': '0' }],
+            [
+                'a remaining that is not a number',
+                {
+                    'X-HubSpot-RateLimit-Remaining': 'x',
+                    'X-HubSpot-RateLimit-Interval-Milliseconds': '10000',
+                },
+            ],
+            [
+                'an interval of 0',
+                {
+                    'X-HubSpot-RateLimit-Remaining': '0',
+                    'X-HubSpot-RateLimit-Interval-Milliseconds': '0',
+                },
+            ],
+        ])('returns null for %s', (_label, headers) => {
+            expect(
+                hubspotRateLimitHeaders(new Map(Object.entries(headers)))
+            ).toBeNull();
+        });
+
+        it('stops the next call on the portal after a 2xx with 0 remaining', async () => {
+            process.env.FRIGG_RATE_LIMIT_MAX_PACING_WAIT_MS = '0';
+            const fetch = throttledFetch([
+                { ...ok, headers: burstHeaders },
+                ok,
+            ]);
+            const inQueueWorker = (fn) =>
+                runWithInvocationDeadline(
+                    { deadlineAt: Date.now() + 600_000, maxInProcessWaitMs: 0 },
+                    fn
+                );
+
+            await inQueueWorker(() => makeApi(fetch).listCompanies());
+            const error = await inQueueWorker(() =>
+                makeApi(fetch).listCompanies()
+            ).catch((e) => e);
+
+            expect(fetch).toHaveBeenCalledTimes(1);
+            expect(error).toBeInstanceOf(RateLimitError);
+            expect(error).toMatchObject({ preempted: true });
+        });
+
+        it('lets the next call go while calls remain', async () => {
+            const fetch = throttledFetch([
+                {
+                    ...ok,
+                    headers: {
+                        ...burstHeaders,
+                        'X-HubSpot-RateLimit-Remaining': '50',
+                    },
+                },
+                ok,
+            ]);
+
+            await makeApi(fetch).listCompanies();
+            await makeApi(fetch).listCompanies();
+
+            expect(fetch).toHaveBeenCalledTimes(2);
+        });
+    });
+
+    it('reads only Retry-After with a core that has no pacing', () => {
+        jest.isolateModules(() => {
+            jest.doMock('@friggframework/core', () => {
+                const core = jest.requireActual('@friggframework/core');
+                const { RateLimitPacer: _omit, ...older } = core;
+                return older;
+            });
+            const { Api: OlderCoreApi } = require('../api');
+            expect(OlderCoreApi.rateLimit.parsers).toEqual(['retryAfter']);
+        });
+        jest.dontMock('@friggframework/core');
+    });
+
     it('declares its limits', () => {
         expect(Api.rateLimit).toMatchObject({
             scope: 'entity',
             windows: [{ name: 'burst', limit: 110, perMs: 10_000 }],
-            parsers: ['retryAfter'],
+            parsers: ['retryAfter', hubspotRateLimitHeaders],
         });
         expect(Api.rateLimit.maxConcurrency).toBeUndefined();
     });

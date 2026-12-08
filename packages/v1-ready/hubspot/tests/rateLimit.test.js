@@ -5,7 +5,7 @@ const {
     runWithInvocationDeadline,
     setRateLimitPacer,
 } = require('@friggframework/core');
-const { Api, hubspotRateLimitHeaders } = require('../api');
+const { Api } = require('../api');
 
 const ONE_HOUR_MS = 3_600_000;
 
@@ -265,49 +265,6 @@ describe('HubSpot rate limits', () => {
     });
 
     describe('the X-HubSpot-RateLimit headers', () => {
-        const NOW = 1_000_000;
-
-        it('reads the calls left in the interval', () => {
-            expect(
-                hubspotRateLimitHeaders(new Map(Object.entries(burstHeaders)))
-            ).toEqual({ remaining: 0, waitMs: 10_000 });
-        });
-
-        it('reads a plain object in any case', () => {
-            expect(
-                hubspotRateLimitHeaders(
-                    {
-                        'x-hubspot-ratelimit-remaining': '37',
-                        'x-hubspot-ratelimit-interval-milliseconds': '10000',
-                    },
-                    { now: NOW }
-                )
-            ).toMatchObject({ remaining: 37, waitMs: 10_000 });
-        });
-
-        it.each([
-            ['no headers', {}],
-            ['no interval', { 'X-HubSpot-RateLimit-Remaining': '0' }],
-            [
-                'a remaining that is not a number',
-                {
-                    'X-HubSpot-RateLimit-Remaining': 'x',
-                    'X-HubSpot-RateLimit-Interval-Milliseconds': '10000',
-                },
-            ],
-            [
-                'an interval of 0',
-                {
-                    'X-HubSpot-RateLimit-Remaining': '0',
-                    'X-HubSpot-RateLimit-Interval-Milliseconds': '0',
-                },
-            ],
-        ])('returns null for %s', (_label, headers) => {
-            expect(
-                hubspotRateLimitHeaders(new Map(Object.entries(headers)))
-            ).toBeNull();
-        });
-
         it('stops the next call on the portal after a 2xx with 0 remaining', async () => {
             process.env.FRIGG_RATE_LIMIT_MAX_PACING_WAIT_MS = '0';
             const fetch = throttledFetch([
@@ -349,24 +306,16 @@ describe('HubSpot rate limits', () => {
         });
     });
 
-    it('reads only Retry-After with a core that has no pacing', () => {
-        jest.isolateModules(() => {
-            jest.doMock('@friggframework/core', () => {
-                const core = jest.requireActual('@friggframework/core');
-                const { RateLimitPacer: _omit, ...older } = core;
-                return older;
-            });
-            const { Api: OlderCoreApi } = require('../api');
-            expect(OlderCoreApi.rateLimit.parsers).toEqual(['retryAfter']);
-        });
-        jest.dontMock('@friggframework/core');
-    });
-
     it('declares its limits', () => {
         expect(Api.rateLimit).toMatchObject({
             scope: 'entity',
             windows: [{ name: 'burst', limit: 110, perMs: 10_000 }],
-            parsers: ['retryAfter', hubspotRateLimitHeaders],
+            parsers: ['retryAfter', 'resetHeaders'],
+            resetDeltaUnit: 'ms',
+            headerNames: {
+                remaining: 'X-HubSpot-RateLimit-Remaining',
+                window: 'X-HubSpot-RateLimit-Interval-Milliseconds',
+            },
         });
         expect(Api.rateLimit.maxConcurrency).toBeUndefined();
     });

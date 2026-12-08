@@ -1,51 +1,7 @@
-const {OAuth2Requester, RateLimitPacer, get} = require('@friggframework/core');
+const {OAuth2Requester, get} = require('@friggframework/core');
 
 const DAILY_PROBE_INTERVAL_MS = 3_600_000;
 const SEARCH_WINDOW_MS = 1_000;
-
-// Reads one header from a Headers object, a Map, or a plain object, in any case.
-function headerOf(headers, name) {
-    if (!headers || typeof headers !== 'object') return undefined;
-    const wanted = name.toLowerCase();
-    if (typeof headers.get === 'function') {
-        const value = headers.get(name) ?? headers.get(wanted);
-        if (value !== undefined && value !== null) return value;
-        if (typeof headers.entries !== 'function') return undefined;
-    }
-    const entries =
-        typeof headers.entries === 'function'
-            ? headers.entries()
-            : Object.entries(headers);
-    for (const [key, value] of entries) {
-        if (String(key).toLowerCase() === wanted) return value;
-    }
-    return undefined;
-}
-
-const toNumber = (value) => {
-    const text = Array.isArray(value) ? value[0] : value;
-    if (text === undefined || text === null || String(text).trim() === '') {
-        return undefined;
-    }
-    const number = Number(text);
-    return Number.isFinite(number) ? number : undefined;
-};
-
-/**
- * HubSpot sends X-HubSpot-RateLimit-Remaining and -Interval-Milliseconds on
- * each response (not on Search API responses). Frigg core reads this parser
- * on every response: 0 remaining blocks the portal until the interval ends,
- * before HubSpot answers 429. The window is rolling, so the interval is the
- * longest wait.
- */
-function hubspotRateLimitHeaders(headers) {
-    const remaining = toNumber(headerOf(headers, 'X-HubSpot-RateLimit-Remaining'));
-    const intervalMs = toNumber(
-        headerOf(headers, 'X-HubSpot-RateLimit-Interval-Milliseconds')
-    );
-    if (remaining === undefined || !(intervalMs > 0)) return null;
-    return { remaining, waitMs: intervalMs };
-}
 
 class Api extends OAuth2Requester {
     // HubSpot access tokens live 1800 s, and a refresh returns the same
@@ -58,11 +14,15 @@ class Api extends OAuth2Requester {
     static rateLimit = {
         scope: 'entity',
         windows: [{ name: 'burst', limit: 110, perMs: 10_000 }],
-        // Function parsers came with pacing (RateLimitPacer). An older core
-        // throws a TypeError for a parser that is not a built-in name.
-        parsers: RateLimitPacer
-            ? ['retryAfter', hubspotRateLimitHeaders]
-            : ['retryAfter'],
+        parsers: ['retryAfter', 'resetHeaders'],
+        // HubSpot's own headers, on each response but Search. With pacing, 0
+        // remaining holds the portal for the rolling 10 s interval, before a
+        // 429. Older cores ignore headerNames.
+        resetDeltaUnit: 'ms',
+        headerNames: {
+            remaining: 'X-HubSpot-RateLimit-Remaining',
+            window: 'X-HubSpot-RateLimit-Interval-Milliseconds',
+        },
         classify({ status, body }) {
             if (status !== 429) return null;
             if (body?.policyName === 'SECONDLY') {
@@ -1132,4 +1092,4 @@ class Api extends OAuth2Requester {
 
 }
 
-module.exports = {Api, hubspotRateLimitHeaders};
+module.exports = {Api};

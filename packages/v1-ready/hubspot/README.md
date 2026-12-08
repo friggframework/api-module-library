@@ -123,10 +123,14 @@ HubSpot's docs name two `policyName` values for a `429`: `DAILY` and
 `TEN_SECONDLY_ROLLING`.
 
 - **Burst:** each account that installs a marketplace OAuth app is limited to 110
-  requests every 10 seconds, the figure the module declares. A privately distributed
-  app gets 100 (Free, Starter), 190 (Professional, Enterprise) or 250 (with the API
-  limit increase) requests every 10 seconds. The Requester waits for `Retry-After`
-  when the response has one, and for the 10 second window when it has none.
+  requests every 10 seconds. A privately distributed app gets 100 (Free, Starter), 190
+  (Professional, Enterprise) or 250 (with the API limit increase) requests every 10
+  seconds. The module declares 100 with `shared: true`: all workers of the app take
+  their call slots for one account from one row of the `RateLimitState` table, 100 ms
+  apart. At 110 the shared slots stop and start. The Requester waits for `Retry-After`
+  when the response has one, and for the 10 second window when it has none. A wait
+  past the 5 second slot horizon is not slept: the call or retry is given back to the
+  queue, which defers the message.
 - **Search:** the CRM search endpoints have their own limit of 5 requests per second
   per account, outside the burst limit. HubSpot does not document what a throttled
   search returns. If a `429` has `policyName` `SECONDLY`, the module treats it as this

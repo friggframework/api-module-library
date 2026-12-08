@@ -2,6 +2,7 @@ const {
     FetchError,
     RateLimitError,
     RateLimitPacer,
+    RateLimitStateRepositoryMemory,
     runWithInvocationDeadline,
     setRateLimitPacer,
 } = require('@friggframework/core');
@@ -65,6 +66,7 @@ const ok = { status: 200, body: { results: [] } };
 
 describe('HubSpot rate limits', () => {
     let delays;
+    let sharedStore;
 
     beforeEach(() => {
         delays = [];
@@ -80,13 +82,18 @@ describe('HubSpot rate limits', () => {
             }
         );
         jest.spyOn(Math, 'random').mockReturnValue(0);
-        setRateLimitPacer(new RateLimitPacer({ random: () => 0 }));
+        // One store for the test: the RateLimitState table in production.
+        // No store timeout: its timer would move the fake clock.
+        process.env.FRIGG_RATE_LIMIT_SHARED_TIMEOUT_MS = '0';
+        sharedStore = new RateLimitStateRepositoryMemory();
+        setRateLimitPacer(new RateLimitPacer({ random: () => 0, sharedStore }));
     });
 
     afterEach(() => {
         jest.restoreAllMocks();
         setRateLimitPacer(undefined);
         delete process.env.FRIGG_RATE_LIMIT_MAX_PACING_WAIT_MS;
+        delete process.env.FRIGG_RATE_LIMIT_SHARED_TIMEOUT_MS;
     });
 
     const makeApi = (fetch, ApiClass = Api) =>
@@ -99,20 +106,35 @@ describe('HubSpot rate limits', () => {
     describe('a burst 429', () => {
         it('waits as long as Retry-After says, then retries', async () => {
             const fetch = throttledFetch([
-                limited(burstLimitBody, {
-                    ...burstHeaders,
-                    'Retry-After': '2',
-                }),
+                limited(burstLimitBody, { 'Retry-After': '2' }),
                 ok,
             ]);
 
             const result = await makeApi(fetch).listCompanies();
 
             expect(result).toEqual({ results: [] });
-            // Retry-After for this call, then the rest of the interval: the
-            // headers said 0 calls remain in the 10 s window.
-            expect(delays).toEqual([2_000, 8_000]);
+            expect(delays).toEqual([2_000]);
             expect(fetch).toHaveBeenCalledTimes(2);
+        });
+
+        it('gives the retry back to the queue while the 10 s interval has no calls left', async () => {
+            const fetch = throttledFetch([
+                limited(burstLimitBody, {
+                    ...burstHeaders,
+                    'Retry-After': '2',
+                }),
+            ]);
+
+            const error = await makeApi(fetch)
+                .listCompanies()
+                .catch((e) => e);
+
+            // The rest of the interval (8 s) is past the 5 s slot horizon, so
+            // the retry is not sent: the queue defers the message.
+            expect(error).toBeInstanceOf(RateLimitError);
+            expect(error.message).toMatch(/retry not sent/);
+            expect(error.reason).toBe('burst');
+            expect(fetch).toHaveBeenCalledTimes(1);
         });
 
         it('waits the 10 second burst window when the response has no Retry-After', async () => {
@@ -181,7 +203,8 @@ describe('HubSpot rate limits', () => {
             await makeApi(fetch).searchCompanies({});
             await makeApi(fetch).listCompanies();
 
-            expect(delays).toEqual([1_000]);
+            expect(delays[0]).toBe(1_000);
+            expect(Math.max(...delays)).toBeLessThan(10_000);
             expect(fetch).toHaveBeenCalledTimes(3);
         });
     });
@@ -306,10 +329,33 @@ describe('HubSpot rate limits', () => {
         });
     });
 
+    describe('one call budget for each portal, shared by all workers', () => {
+        it('spaces the calls of two workers on one portal by 100 ms', async () => {
+            const fetch = throttledFetch([ok, ok]);
+            const workerA = new RateLimitPacer({
+                random: () => 0,
+                sharedStore,
+            });
+            const workerB = new RateLimitPacer({
+                random: () => 0,
+                sharedStore,
+            });
+
+            setRateLimitPacer(workerA);
+            await makeApi(fetch).listCompanies();
+            setRateLimitPacer(workerB);
+            await makeApi(fetch).listCompanies();
+
+            expect(fetch).toHaveBeenCalledTimes(2);
+            expect(delays).toContain(100);
+        });
+    });
+
     it('declares its limits', () => {
         expect(Api.rateLimit).toMatchObject({
             scope: 'entity',
-            windows: [{ name: 'burst', limit: 110, perMs: 10_000 }],
+            shared: true,
+            windows: [{ name: 'burst', limit: 100, perMs: 10_000 }],
             parsers: ['retryAfter', 'resetHeaders'],
             resetDeltaUnit: 'ms',
             headerNames: {

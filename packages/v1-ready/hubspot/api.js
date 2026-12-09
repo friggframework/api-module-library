@@ -13,8 +13,19 @@ class Api extends OAuth2Requester {
 
     static rateLimit = {
         scope: 'entity',
-        windows: [{ name: 'burst', limit: 110, perMs: 10_000 }],
-        parsers: ['retryAfter'],
+        // One budget per portal for all workers (the RateLimitState table).
+        // 100, not HubSpot's 110: shared slots at 110 stop and start.
+        shared: true,
+        windows: [{ name: 'burst', limit: 100, perMs: 10_000 }],
+        parsers: ['retryAfter', 'resetHeaders'],
+        // HubSpot's own headers, on each response but Search. With pacing, 0
+        // remaining holds the portal for the rolling 10 s interval, before a
+        // 429. Older cores ignore headerNames.
+        resetDeltaUnit: 'ms',
+        headerNames: {
+            remaining: 'X-HubSpot-RateLimit-Remaining',
+            window: 'X-HubSpot-RateLimit-Interval-Milliseconds',
+        },
         classify({ status, body }) {
             if (status !== 429) return null;
             if (body?.policyName === 'SECONDLY') {
@@ -22,7 +33,9 @@ class Api extends OAuth2Requester {
                     reason: 'burst',
                     policy: 'SECONDLY',
                     waitMs: SEARCH_WINDOW_MS,
-                    source: 'static',
+                    // Not 'static': core would then block the portal for the
+                    // whole 10 s burst window, not the 1 s search window.
+                    source: 'body',
                 };
             }
             if (body?.policyName === 'DAILY') {

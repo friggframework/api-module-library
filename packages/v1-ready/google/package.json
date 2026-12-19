@@ -22,7 +22,7 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@friggframework/core": "^2.0.0-next.107"
+    "@friggframework/core": "2.0.0--canary.754.2744299.0"
   },
   "devDependencies": {
     "@aws-sdk/client-scheduler": "^3.1113.0",

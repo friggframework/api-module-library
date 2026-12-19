@@ -87,6 +87,8 @@ class Api extends OAuth2Requester {
     constructor(params = {}) {
         super({
             ...params,
+            // URL builders have already escaped individual segments and query values.
+            preserveUrlEscapes: true,
             client_id: get(params, 'client_id', process.env.GOOGLE_CLIENT_ID),
             client_secret: get(
                 params,

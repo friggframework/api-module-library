@@ -22,3 +22,13 @@ under one consent.
 ```bash
 cd packages/v1-ready/google && npm test
 ```
+
+## Calendar canary
+
+This PR pins the published [Core #754](https://github.com/friggframework/frigg/pull/754)
+canary. Google builds escaped paths and queries, so this module opts in to
+`preserveUrlEscapes` on the requester. Test pagination, calendar IDs, event IDs
+and time offsets with `npm test -w @friggframework/api-module-google`.
+Before promoting this module, replace the canary pin with a compatible reviewed
+Core release and repeat those transport tests. Applications using Calendar
+reads should explicitly supply their approved read scopes.

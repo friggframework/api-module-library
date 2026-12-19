@@ -25,8 +25,13 @@ cd packages/v1-ready/google && npm test
 
 ## Calendar canary
 
-This PR pins the published [Core #754](https://github.com/friggframework/frigg/pull/754)
-canary. Google builds escaped paths and queries, so this module opts in to
+This PR pins the [Core #755](https://github.com/friggframework/frigg/pull/755)
+canary on top of [#754](https://github.com/friggframework/frigg/pull/754).
+Use `getTokenFromCode(code, { codeVerifier })` for an authorization that used
+PKCE. Core adds the verifier to that exchange only. Existing one-argument
+calls keep their original behavior.
+
+Google builds escaped paths and queries, so this module opts in to
 `preserveUrlEscapes` on the requester. Test pagination, calendar IDs, event IDs
 and time offsets with `npm test -w @friggframework/api-module-google`.
 Before promoting this module, replace the canary pin with a compatible reviewed

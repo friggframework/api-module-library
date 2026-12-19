@@ -41,3 +41,25 @@ test('Calendar events encode each path segment and time boundary once', async ()
     expect(calls[0].url.searchParams.get('timeMin')).toBe(timeMin);
     expect(calls[0].url.searchParams.get('singleEvents')).toBe('true');
 });
+
+test('Calendar authorization code exchange carries exactly one per-call verifier', async () => {
+    const api = new Api({
+        client_id: 'calendar-test',
+        client_secret: 'fixture',
+        redirect_uri: 'https://example.test/callback',
+        scope: 'https://www.googleapis.com/auth/calendar.calendarlist.readonly',
+    });
+    const calls = [];
+    api.fetch = async (input, options) => {
+        calls.push(new URLSearchParams(options.body));
+        return new Response(JSON.stringify({ access_token: 'fixture' }), {
+            headers: { 'content-type': 'application/json' },
+        });
+    };
+    const codeVerifier = 'v'.repeat(43);
+    await api.getTokenFromCode('first', { codeVerifier });
+    await api.getTokenFromCode('second');
+    expect(calls).toHaveLength(2);
+    expect(calls[0].getAll('code_verifier')).toEqual([codeVerifier]);
+    expect(calls[1].has('code_verifier')).toBe(false);
+});

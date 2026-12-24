@@ -18,7 +18,8 @@ const { OAuth2Requester, get } = require('@friggframework/core');
  */
 class Api extends OAuth2Requester {
     constructor(params = {}) {
-        super(params);
+        // _buildQuery already escapes each parameter before Core sends it.
+        super({ ...params, preserveUrlEscapes: true });
 
         this.baseUrl = 'https://api.xero.com/api.xro/2.0';
         this.identityBaseUrl = 'https://api.xero.com';

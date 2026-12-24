@@ -19,3 +19,17 @@ test('getAccounts uses the Core requester with the injected transport', async ()
     expect(headers.get('authorization')).toBe('Bearer fixture-token');
     expect(headers.get('xero-tenant-id')).toBe('fixture-org');
 });
+
+test('invoice filters survive exactly one URL decode', async () => {
+    const fetch = jest.fn(async () => Response.json({ Invoices: [] }));
+    const api = new Api({
+        access_token: 'fixture-token',
+        tenantId: 'fixture-org',
+        fetch,
+    });
+    const where = 'Reference=="A+B & C"';
+    await api.getInvoices({ where, page: 2 });
+    const query = new URL(fetch.mock.calls[0][0]).searchParams;
+    expect(query.get('where')).toBe(where);
+    expect(query.get('page')).toBe('2');
+});

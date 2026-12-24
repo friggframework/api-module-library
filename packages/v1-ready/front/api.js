@@ -27,7 +27,8 @@ const CHALLENGE_HEADER = 'x-front-challenge';
  */
 class Api extends OAuth2Requester {
     constructor(params = {}) {
-        super(params);
+        // _buildQuery already escapes each parameter before Core sends it.
+        super({ ...params, preserveUrlEscapes: true });
 
         this.baseUrl = get(params, 'baseUrl', null) || BASE_URL;
         this.tokenUri = TOKEN_URI;
